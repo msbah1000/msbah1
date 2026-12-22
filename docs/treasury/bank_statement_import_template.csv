@@ -1,0 +1,2 @@
+transaction_date,value_date,bank_reference,description,debit,credit
+2026-08-01,2026-08-01,EXAMPLE-PAY-REF,Example outgoing payment,0.00,0.00

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'system_admin:dashboard' %}">← Back to System Admin</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Backup &amp; Restore</h1>
+  <p>Create and manage backups of the GIFMIS system. Backups include the database and media files.</p>
+</div>
+
+<div class="card">
+  <h2>Create New Backup</h2>
+  <form method="post" action="{% url 'system_admin:backup_create' %}">
+    {% csrf_token %}
+    <label>Backup Type</label>
+    <select name="type" style="width:100%;padding:8px;border-radius:6px;border:1px solid #cdd9e8;margin-bottom:10px;">
+      <option value="full">Full System Backup (all data)</option>
+      <option value="be">Per-Business-Entity (BE) Backup</option>
+    </select>
+    <label>BE Code (required for per-BE backup)</label>
+    <input name="be_code" type="text" placeholder="e.g. 01, 12, 50" style="width:100%;padding:8px;border-radius:6px;border:1px solid #cdd9e8;margin-bottom:10px;">
+    <button class="btn gold" type="submit">Create Backup</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Backup Records</h2>
+  <table>
+    <tr><th>Started</th><th>Type</th><th>Scope</th><th>Size</th><th>Checksum (SHA-256)</th><th>Status</th><th>Actions</th></tr>
+    {% for x in items %}
+    <tr>
+      <td>{{x.started_at}}</td>
+      <td>{{x.get_backup_type_display}}</td>
+      <td>{{x.notes|default:"Full System"}}</td>
+      <td>{{x.size_bytes|default:0}} bytes</td>
+      <td>{{x.checksum_sha256|slice:":16"}}...</td>
+      <td>{{x.get_status_display}}</td>
+      <td>
+        {% if x.status == "completed" and x.file_path %}
+          <form method="post" action="{% url 'system_admin:backup_restore' x.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button class="btn" type="submit" onclick="return confirm('Restore this backup? This will overwrite current data.')">Restore</button>
+          </form>
+        {% else %}
+          <span style="color:#94a3b8;">—</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No backups recorded.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

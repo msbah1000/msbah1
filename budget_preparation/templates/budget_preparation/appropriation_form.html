@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Appropriation Act / Bill</h1><form method="post">{% csrf_token %}{{form.as_p}}<h3>Appropriation Lines</h3>{{formset.management_form}}
+<table><tr><th>Organization</th><th>Programme</th><th>Recurrent</th><th>Development</th><th>Total</th></tr>
+{% for f in formset %}<tr><td>{{f.organization}}{{f.id}}</td><td>{{f.programme}}</td><td>{{f.recurrent_amount}}</td><td>{{f.development_amount}}</td><td>{{f.total_amount}}</td></tr>{% endfor %}</table><br><button class="btn gold">Save Appropriation</button></form></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Organization:</b> {{item.organization}}</p><p><b>Cycle:</b> {{item.cycle.fiscal_year}}</p><p><b>Ceiling:</b> D{{item.ceiling}}</p><p><b>Total Request:</b> D{{item.total_request}}</p><p><b>Variance to Ceiling:</b> D{{item.variance_to_ceiling}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'budget_preparation:submission_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit Budget</button></form>{% endif %}
+<a class="btn" href="{% url 'budget_preparation:negotiation_create' %}">Record Negotiation</a></div>
+<div class="card"><h2>Submission Lines</h2><table><tr><th>Programme</th><th>Account</th><th>Activity</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+{% for x in item.lines.all %}<tr><td>{{x.programme}}</td><td>{{x.account}}</td><td>{{x.activity}}</td><td>{{x.year1_amount}}</td><td>{{x.year2_amount}}</td><td>{{x.year3_amount}}</td></tr>{% empty %}<tr><td colspan="6">No lines.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Negotiation History</h2><table><tr><th>Reference</th><th>Date</th><th>Requested</th><th>Recommended</th><th>Notes</th></tr>
+{% for x in item.negotiations.all %}<tr><td>{{x.reference}}</td><td>{{x.meeting_date}}</td><td>{{x.requested_amount}}</td><td>{{x.recommended_amount}}</td><td>{{x.notes}}</td></tr>{% empty %}<tr><td colspan="5">No negotiations.</td></tr>{% endfor %}</table></div>{% endblock %}

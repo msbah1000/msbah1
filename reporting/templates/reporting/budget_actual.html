@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Budget vs Actual</button>
+<div class="card"><h1>Budget versus Actual Statement</h1>{% include "reporting/_filters.html" %}</div><div class="card"><table><tr><th>BE</th><th>Account</th><th>Approved</th><th>Revised</th><th>Actual</th><th>Variance</th><th>Execution %</th></tr>{% for x in rows %}<tr><td>{{x.organization}}</td><td>{{x.account}}</td><td>{{x.approved}}</td><td>{{x.revised}}</td><td>{{x.actual}}</td><td>{{x.variance}}</td><td>{{x.execution_percent|floatformat:2}}%</td></tr>{% empty %}<tr><td colspan="7">Select a fiscal year.</td></tr>{% endfor %}<tr><th colspan="2">TOTAL</th><th>{{totals.approved}}</th><th>{{totals.revised}}</th><th>{{totals.actual}}</th><th>{{totals.variance}}</th><th>{{totals.execution_percent|floatformat:2}}%</th></tr></table></div>{% endblock %}

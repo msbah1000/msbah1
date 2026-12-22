@@ -1,0 +1,35 @@
+GIFMIS PHASE 39 — GOVERNMENT DATA WAREHOUSE, BI & FISCAL ANALYTICS
+==================================================================
+
+1. Back up:
+   Copy-Item .\db.sqlite3 .\db_before_phase39.sqlite3
+
+2. Copy `analytics_hub` into the GIFMIS project root.
+
+3. Add to config/settings.py:
+       "analytics_hub",
+
+4. Add to config/urls.py:
+       path("analytics/", include("analytics_hub.urls")),
+
+5. Run:
+   python manage.py check
+   python manage.py makemigrations analytics_hub
+   python manage.py migrate --plan
+   python manage.py migrate
+   python manage.py seed_analytics_hub
+   python manage.py test analytics_hub
+   python manage.py test
+
+6. Build FY2026 snapshot:
+   python manage.py build_fiscal_snapshot --year 2026
+
+   For one MDA:
+   python manage.py build_fiscal_snapshot --year 2026 --be 12
+
+Dashboard:
+   http://127.0.0.1:8000/analytics/
+
+This analytics layer is read-optimized and does not post financial transactions.
+For production scale, use PostgreSQL/read replicas or a dedicated warehouse for
+heavy analytical workloads rather than the primary transaction database.

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Bank Reconciliations</h1><a class="btn" href="{% url 'treasury:exception_list' %}">Reconciliation Exceptions</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Account</th><th>Date</th><th>Book</th><th>Statement</th><th>Outstanding Payments</th><th>Adjustments</th><th>Difference</th><th>Status</th><th>Action</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.bank_account}}</td><td>{{x.reconciliation_date}}</td><td>{{x.book_balance}}</td><td>{{x.statement_balance}}</td><td>{{x.outstanding_payments}}</td><td>{{x.other_adjustments}}</td><td><b>{{x.difference}}</b></td><td>{{x.get_status_display}}</td><td>
+{% if x.status == "draft" %}<form method="post" action="{% url 'treasury:reconciliation_review' x.pk %}">{% csrf_token %}<button class="btn">Review</button></form>
+{% elif x.status == "reviewed" %}<form method="post" action="{% url 'treasury:reconciliation_approve' x.pk %}">{% csrf_token %}<button class="btn gold">Final Approve</button></form>{% endif %}
+</td></tr>{% empty %}<tr><td colspan="10">No reconciliations.</td></tr>{% endfor %}
+</table></div>{% endblock %}

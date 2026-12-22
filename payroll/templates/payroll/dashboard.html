@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Payroll & Establishment Control</h1>
+<a class="btn gold" href="{% url 'payroll:run_create' %}">New Payroll Run</a>
+<a class="btn" href="{% url 'payroll:employee_list' %}">Employees</a>
+<a class="btn" href="{% url 'payroll:payslip_lookup' %}">Payslip Lookup</a>
+<a class="btn" href="{% url 'payroll:post_list' %}">Establishment Posts</a>
+<a class="btn gray" href="{% url 'payroll:grade_list' %}">Salary Grades</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{employees}}</div>Active Employees</div>
+<div class="card"><div class="metric">{{posts}}</div>Approved Posts</div>
+<div class="card"><div class="metric">{{runs}}</div>Payroll Runs</div>
+<div class="card"><div class="metric">{{pending}}</div>Awaiting Approval</div>
+</div>
+<div class="card"><h2>Recent Payroll Runs</h2><table><tr><th>Reference</th><th>Period</th><th>Organization</th><th>Gross</th><th>Net</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'payroll:run_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.period}}</td><td>{{x.organization|default:"All Government"}}</td><td>{{x.gross_total}}</td><td>{{x.net_total}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="6">No payroll runs.</td></tr>{% endfor %}
+</table></div>{% endblock %}

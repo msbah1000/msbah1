@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>TSA / Government Bank Transfers</h1><a class="btn gold" href="{% url 'treasury:transfer_create' %}">New Transfer</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Date</th><th>From</th><th>To</th><th>Amount</th><th>Purpose</th><th>GL Journal</th><th>Status</th><th>Action</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.transfer_date}}</td><td>{{x.from_account}}</td><td>{{x.to_account}}</td><td>D{{x.amount}}</td><td>{{x.purpose}}</td><td>{{x.journal|default:"-"}}</td><td>{{x.get_status_display}}</td><td>
+{% if x.status == "draft" %}<form method="post" action="{% url 'treasury:transfer_submit' x.pk %}">{% csrf_token %}<button class="btn">Submit</button></form>
+{% elif x.status == "submitted" %}<form method="post" action="{% url 'treasury:transfer_approve' x.pk %}">{% csrf_token %}<button class="btn gold">Approve</button></form>
+{% elif x.status == "approved" %}<form method="post" action="{% url 'treasury:transfer_execute' x.pk %}">{% csrf_token %}<button class="btn gold">Execute & Post</button></form>{% endif %}
+</td></tr>{% empty %}<tr><td colspan="9">No Treasury transfers.</td></tr>{% endfor %}
+</table></div>{% endblock %}

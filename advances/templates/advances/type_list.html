@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Advance Types</h1><a class="btn gold" href="{% url 'advances:type_create' %}">New Type</a></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Retirement Days</th><th>Status</th></tr>{% for x in items %}<tr><td>{{x.code}}</td><td>{{x.name}}</td><td>{{x.default_retirement_days}}</td><td>{{x.active|yesno:"Active,Inactive"}}</td></tr>{% empty %}<tr><td colspan="4">No advance types.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+    <rect width="160" height="160" rx="20" fill="#ffffff"/>
+    <circle cx="80" cy="80" r="58" fill="#0b3b71"/>
+    <circle cx="80" cy="80" r="50" fill="#f2c400"/>
+    <text x="80" y="91" text-anchor="middle" font-size="36" font-family="Arial" font-weight="700" fill="#0b3b71">GM</text>
+    </svg>

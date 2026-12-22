@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Payroll Runs</h1><a class="btn gold" href="{% url 'payroll:run_create' %}">New Payroll Run</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Period</th><th>Organization</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'payroll:run_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.period}}</td><td>{{x.organization|default:"All Government"}}</td><td>{{x.gross_total}}</td><td>{{x.deduction_total}}</td><td>{{x.net_total}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No payroll runs.</td></tr>{% endfor %}
+</table></div>{% endblock %}

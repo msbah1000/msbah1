@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Financial Statements</button>
+<div class="card"><h1>Financial Statements</h1></div>{% include "reporting/_filters.html" %}
+<div class="grid">
+<div class="card"><h2>Statement of Financial Performance</h2><p><b>Revenue:</b> D{{performance.revenue}}</p><p><b>Expense:</b> D{{performance.expense}}</p><p><b>Surplus / Deficit:</b> D{{performance.surplus_deficit}}</p></div>
+<div class="card"><h2>Statement of Financial Position</h2><p><b>Assets:</b> D{{position.assets}}</p><p><b>Liabilities:</b> D{{position.liabilities}}</p><p><b>Equity / Net Assets:</b> D{{position.equity}}</p><p><b>Calculated Net Assets:</b> D{{position.net_assets}}</p></div>
+</div>{% endblock %}

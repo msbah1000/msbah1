@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>System Administration & Security</h1>
+<a class="btn gold" href="{% url 'system_admin:role_list' %}">Roles</a>
+<a class="btn" href="{% url 'system_admin:security_list' %}">User Security</a>
+<a class="btn" href="{% url 'system_admin:matrix_list' %}">Approval Matrix</a>
+<a class="btn" href="{% url 'system_admin:backups' %}">Backups</a>
+<a class="btn gray" href="{% url 'system_admin:integration_list' %}">Integrations</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{roles}}</div>Active Roles</div>
+<div class="card"><div class="metric">{{locked_users}}</div>Locked Users</div>
+<div class="card"><div class="metric">{{mfa_required}}</div>MFA Required</div>
+<div class="card"><div class="metric">{{integrations}}</div>Enabled Integrations</div>
+<div class="card"><div class="metric">{{failed_integrations}}</div>Failed Integrations</div>
+<div class="card"><div class="metric">{{api_clients}}</div>API Clients</div>
+</div>
+<div class="card"><h2>Recent Integration Logs</h2><table><tr><th>Date</th><th>Endpoint</th><th>Direction</th><th>Operation</th><th>Status</th><th>HTTP</th></tr>
+{% for x in recent_logs %}<tr><td>{{x.created_at}}</td><td>{{x.endpoint|default:"-"}}</td><td>{{x.get_direction_display}}</td><td>{{x.operation}}</td><td>{{x.get_status_display}}</td><td>{{x.http_status|default:"-"}}</td></tr>{% empty %}<tr><td colspan="6">No integration logs.</td></tr>{% endfor %}</table></div>
+{% endblock %}

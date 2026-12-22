@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Quarterly Cash Plans</h1><a class="btn gold" href="{% url 'cash_planning:cash_plan_create' %}">New Cash Plan</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Fiscal Year</th><th>Organization</th><th>Quarter</th><th>Total Required</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'cash_planning:cash_plan_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.fiscal_year}}</td><td>{{x.organization}}</td><td>Q{{x.quarter}}</td><td>{{x.total_required}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="6">No cash plans.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>Upload {{dataset.label}}</h1>
+<p>{{dataset.description}}</p>
+<p><a class="btn" href="{% url 'data_exchange:template' dataset_key %}">Download Official Template First</a></p>
+</div>
+<div class="card">
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{{form.as_p}}
+<button class="btn gold">Process File</button>
+</form>
+</div>
+<div class="card">
+<h3>Required Columns</h3>
+<p class="subtle">{{dataset.headers|join:", "}}</p>
+<p><b>Recommended process:</b> first run with “Validate only”, correct any row errors, then upload again with validation-only turned off.</p>
+</div>
+{% endblock %}

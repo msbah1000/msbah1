@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Budget Execution</button>
+<div class="card"><h1>Budget Execution Report</h1></div>{% include "reporting/_filters.html" %}
+<div class="grid"><div class="card"><div class="metric">D{{totals.approved}}</div>Approved</div><div class="card"><div class="metric">D{{totals.revised}}</div>Revised</div><div class="card"><div class="metric">D{{totals.committed}}</div>Committed</div><div class="card"><div class="metric">D{{totals.actual}}</div>Actual</div><div class="card"><div class="metric">D{{totals.available}}</div>Available</div></div>
+<div class="card"><table><tr><th>Organization</th><th>Account</th><th>Approved</th><th>Revised</th><th>Committed</th><th>Actual</th><th>Available</th></tr>
+{% for x in rows %}<tr><td>{{x.organization}}</td><td>{{x.account}}</td><td>{{x.approved}}</td><td>{{x.revised}}</td><td>{{x.committed}}</td><td>{{x.actual}}</td><td>{{x.available}}</td></tr>{% empty %}<tr><td colspan="7">No budget lines.</td></tr>{% endfor %}
+</table></div>{% endblock %}

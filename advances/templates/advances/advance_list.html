@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Staff Advance Register</h1><a class="btn gold" href="{% url 'advances:advance_create' %}">New Advance</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Employee</th><th>Type</th><th>Amount</th><th>Paid</th><th>Retired</th><th>Outstanding</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'advances:advance_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.employee_name}}</td><td>{{x.advance_type}}</td><td>{{x.amount_requested}}</td><td>{{x.amount_paid}}</td><td>{{x.amount_retired}}</td><td>{{x.outstanding_balance}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="8">No advances.</td></tr>{% endfor %}
+</table></div>{% endblock %}

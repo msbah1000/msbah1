@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Natural Accounts</h1>
+<a class="btn gold" href="{% url 'coa:create' %}">New Account</a>
+<form method="get" style="margin-top:12px"><input name="q" value="{{q}}" placeholder="Search code, name, GFS or financial-statement mapping"></form>
+</div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Type</th><th>Normal</th><th>GFS</th><th>IPSAS/FS</th><th>Control</th><th>Posting</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'coa:edit' x.pk %}">{{x.code}}</a></td><td>{{x.name}}</td><td>{{x.get_account_type_display}}</td><td>{{x.get_normal_balance_display}}</td><td>{{x.gfs_code|default:"-"}}</td><td>{{x.ipsas_mapping|default:"-"}}</td><td>{{x.is_control_account|yesno:"Yes,No"}}</td><td>{{x.posting_allowed|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="8">No accounts.</td></tr>{% endfor %}
+</table></div>{% endblock %}

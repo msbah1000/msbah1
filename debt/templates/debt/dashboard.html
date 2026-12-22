@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Public Debt & Guarantees</h1>
+<a class="btn gold" href="{% url 'debt:loan_create' %}">New Loan</a>
+<a class="btn" href="{% url 'debt:loan_list' %}">Loan Register</a>
+<a class="btn" href="{% url 'debt:creditor_list' %}">Creditors</a>
+<a class="btn gray" href="{% url 'debt:guarantee_list' %}">Guarantees</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{loan_count}}</div>Loans</div>
+<div class="card"><div class="metric">{{active_loans}}</div>Active / Repaying</div>
+<div class="card"><div class="metric">{{creditor_count}}</div>Creditors</div>
+<div class="card"><div class="metric">D{{outstanding_principal}}</div>Outstanding Principal</div>
+<div class="card"><div class="metric">D{{guarantee_total}}</div>Active Guarantees</div>
+</div>
+<div class="card"><h2>Recent Loans</h2><table><tr><th>Reference</th><th>Creditor</th><th>Borrower</th><th>Principal</th><th>Disbursed</th><th>Outstanding</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'debt:loan_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.creditor}}</td><td>{{x.borrower}}</td><td>{{x.principal_amount}}</td><td>{{x.disbursed_total}}</td><td>{{x.outstanding_principal}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No loans.</td></tr>{% endfor %}
+</table></div>{% endblock %}

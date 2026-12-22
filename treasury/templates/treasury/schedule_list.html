@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Payment Schedule</h1><p>Only vouchers that completed MDA Approver 1, MDA Approver 2, AGD Approver 1 and AGD Approver 2 may enter this queue.</p><a class="btn gold" href="{% url 'treasury:schedule_create' %}">Schedule Authorized Voucher</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Voucher</th><th>Originating MDA</th><th>Scheduled Date</th><th>Priority</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.voucher.reference}}</td><td>BE {{x.voucher.organization.be_code}} — {{x.voucher.organization.name}}</td><td>{{x.scheduled_date}}</td><td>{{x.get_priority_display}}</td><td>D{{x.voucher.net_amount}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "queued" %}<form method="post" action="{% url 'treasury:schedule_approve' x.pk %}">{% csrf_token %}<button class="btn">Approve Schedule</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="8">No scheduled Government payments.</td></tr>{% endfor %}
+</table></div>{% endblock %}

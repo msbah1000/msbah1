@@ -1,0 +1,2 @@
+"""Module: analytics hub package.
+"""

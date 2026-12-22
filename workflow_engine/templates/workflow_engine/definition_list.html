@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Workflow Definitions</h1><a class="btn gold" href="{% url 'workflow_engine:definition_create' %}">New Workflow</a><a class="btn" href="{% url 'workflow_engine:step_create' %}">New Step</a></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Module</th><th>Transaction</th><th>Steps</th><th>Active</th></tr>
+{% for x in items %}<tr><td>{{x.code}}</td><td>{{x.name}}</td><td>{{x.module}}</td><td>{{x.transaction_type}}</td><td>{{x.steps.count}}</td><td>{{x.active|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="6">No workflows.</td></tr>{% endfor %}</table></div>{% endblock %}

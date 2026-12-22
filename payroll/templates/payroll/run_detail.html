@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'payroll_summary' item.pk %}">{% csrf_token %}<button class="btn gold">Generate Payroll Summary PDF</button></form>
+<div class="card"><h1>{{item.reference}}</h1><p><b>Period:</b> {{item.period}}</p><p><b>Organization:</b> {{item.organization|default:"All Government"}}</p>
+<p><b>Gross:</b> D{{item.gross_total}}</p><p><b>Deductions:</b> D{{item.deduction_total}}</p><p><b>Net:</b> D{{item.net_total}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" or item.status == "calculated" %}<form method="post" action="{% url 'payroll:run_calculate' item.pk %}">{% csrf_token %}<button class="btn">Calculate Payroll</button></form>{% endif %}
+{% if item.status == "calculated" %}<form method="post" action="{% url 'payroll:run_validate' item.pk %}">{% csrf_token %}<button class="btn gold">Validate Payroll</button></form>{% endif %}
+{% if item.status == "validated" %}<form method="post" action="{% url 'payroll:run_submit' item.pk %}">{% csrf_token %}<button class="btn">Submit Payroll</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'payroll:run_approve' item.pk %}">{% csrf_token %}<button class="btn gold">Approve Payroll</button></form>{% endif %}
+{% if item.status == "approved" %}<a class="btn" href="{% url 'payroll:batch_create' item.pk %}">Create Bank Payment Batch</a><form method="post" action="{% url 'payroll:run_post' item.pk %}" style="display:inline">{% csrf_token %}<button class="btn gold">Post to General Ledger</button></form>{% endif %}
+{% if item.status == "payment_ready" %}<form method="post" action="{% url 'payroll:run_post' item.pk %}">{% csrf_token %}<button class="btn gold">Post to General Ledger</button></form>{% endif %}
+</div>
+<div class="card"><h2>Validation Issues</h2><table><tr><th>Employee</th><th>Issue</th><th>Severity</th><th>Resolved</th></tr>
+{% for x in item.validation_issues.all %}<tr><td>{{x.employee|default:"Run-level"}}</td><td>{{x.description}}</td><td>{{x.get_severity_display}}</td><td>{{x.resolved|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="4">No validation issues.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Payroll Entries</h2><table><tr><th>Employee</th><th>Basic</th><th>Allowances</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Validation</th></tr>
+{% for x in item.entries.all %}<tr><td>{{x.employee}}</td><td>{{x.basic_salary}}</td><td>{{x.allowances_total}}</td><td>{{x.gross_pay}}</td><td>{{x.deductions_total}}</td><td>{{x.net_pay}}</td><td>{{x.get_validation_status_display}}</td></tr>{% empty %}<tr><td colspan="7">Payroll not calculated yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

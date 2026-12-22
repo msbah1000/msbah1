@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Anomaly & Fraud Alerts</h1>
+<form method="post" action="{% url 'audit_compliance:scan' %}" style="display:inline">{% csrf_token %}<button class="btn gold">Run Anomaly Scan</button></form>
+<a class="btn" href="{% url 'audit_compliance:rule_list' %}">Rules</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Rule</th><th>Module</th><th>Transaction</th><th>Organization</th><th>Amount</th><th>Severity</th><th>Status</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.rule}}</td><td>{{x.module}}</td><td>{{x.transaction_reference}}</td><td>{{x.organization|default:"-"}}</td><td>{{x.amount|default:"-"}}</td><td>{{x.get_severity_display}}</td><td>{{x.get_status_display}}</td><td>{% if x.status != "resolved" %}<form method="post" action="{% url 'audit_compliance:resolve_alert' x.pk %}">{% csrf_token %}<button class="btn">Resolve</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="9">No anomaly alerts.</td></tr>{% endfor %}</table></div>{% endblock %}

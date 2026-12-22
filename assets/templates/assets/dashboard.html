@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Asset Management & Inventory</h1>
+<a class="btn gold" href="{% url 'assets:asset_create' %}">Register Asset</a>
+<a class="btn" href="{% url 'assets:asset_list' %}">Asset Register</a>
+<a class="btn" href="{% url 'assets:balance_list' %}">Stock Balances</a>
+<a class="btn gray" href="{% url 'assets:movement_create' %}">Stock Movement</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{asset_count}}</div>Active Assets</div>
+<div class="card"><div class="metric">D{{asset_value}}</div>Acquisition Value</div>
+<div class="card"><div class="metric">D{{nbv}}</div>Net Book Value</div>
+<div class="card"><div class="metric">{{stores}}</div>Stores</div>
+<div class="card"><div class="metric">{{inventory_items}}</div>Inventory Items</div>
+</div>
+<div class="card"><h2>Recent Assets</h2><table><tr><th>Asset Tag</th><th>Description</th><th>Category</th><th>Organization</th><th>Cost</th><th>NBV</th><th>Status</th></tr>
+{% for x in recent_assets %}<tr><td><a href="{% url 'assets:asset_detail' x.pk %}">{{x.asset_tag}}</a></td><td>{{x.description}}</td><td>{{x.category}}</td><td>{{x.organization}}</td><td>{{x.acquisition_cost}}</td><td>{{x.net_book_value}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No assets.</td></tr>{% endfor %}
+</table></div>{% endblock %}

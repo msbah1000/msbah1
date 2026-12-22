@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+{% if item.receipt %}<form method="post" action="{% url 'official_docs:generate' 'revenue_receipt' item.receipt.pk %}">{% csrf_token %}<button class="btn gold">Generate Official Receipt PDF</button></form>{% endif %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Payer:</b> {{item.assessment.payer}}</p><p><b>Revenue Source:</b> {{item.assessment.revenue_source}}</p><p><b>Amount:</b> D{{item.amount}}</p><p><b>Payment Method:</b> {{item.get_payment_method_display}}</p><p><b>External Reference:</b> {{item.external_reference|default:"-"}}</p>
+{% if item.receipt %}<p><b>Official Receipt:</b> {{item.receipt.receipt_number}}</p><p><b>Verification Code:</b> {{item.receipt.verification_code}}</p>{% endif %}
+<p><b>General Ledger Posted:</b> {{item.posted_to_ledger|yesno:"Yes,No"}}</p>
+{% if not item.posted_to_ledger %}<form method="post" action="{% url 'revenue:collection_post' item.pk %}">{% csrf_token %}<button class="btn gold">Post to General Ledger</button></form>{% endif %}
+</div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{title}}</h1></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Calculation</th><th>Default Value</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.code}}</td><td>{{x.name}}</td><td>{{x.get_calculation_method_display}}</td><td>{{x.default_value}}</td><td>{{x.active|yesno:"Active,Inactive"}}</td></tr>{% empty %}<tr><td colspan="5">No records.</td></tr>{% endfor %}
+</table></div>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>{{job.reference}}</h1>
+<p><b>Data Set:</b> {{dataset.label|default:job.dataset}}</p>
+<p><b>Direction:</b> {{job.get_direction_display}}</p>
+<p><b>File:</b> {{job.original_filename|default:"-"}}</p>
+<p><b>Status:</b> {{job.get_status_display}}</p>
+<p><b>Total Rows:</b> {{job.total_rows}}</p>
+<p><b>Successful:</b> {{job.successful_rows}}</p>
+<p><b>Failed:</b> {{job.failed_rows}}</p>
+<p><b>User:</b> {{job.performed_by}}</p>
+<p><b>Date:</b> {{job.created_at}}</p>
+</div>
+{% if job.error_report %}
+<div class="card">
+<h2>Validation / Import Errors</h2>
+<pre style="white-space:pre-wrap">{{job.error_report}}</pre>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="card"><h1>My Profile</h1><p><b>User:</b> {{user.get_full_name|default:user.username}}</p><p><b>Employee No:</b> {{user.employee_number|default:'-'}}</p><p><b>Organization:</b> {{user.organization|default:'-'}}</p><p><b>Job Title:</b> {{user.job_title|default:'-'}}</p></div>{% endblock %}

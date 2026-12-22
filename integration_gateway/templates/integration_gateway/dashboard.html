@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>Government API Gateway & Interoperability</h1>
+<p>Controlled integration between GIFMIS and approved Government, banking and external systems.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="metric">{{systems}}</div><div class="metric-label">Active External Systems</div></div>
+<div class="card"><div class="metric">{{endpoints}}</div><div class="metric-label">Active Endpoints</div></div>
+<div class="card"><div class="metric">{{queued}}</div><div class="metric-label">Queued Messages</div></div>
+<div class="card"><div class="metric">{{failed}}</div><div class="metric-label">Failed / Dead Letter</div></div>
+</div>
+<div class="card"><h2>Recent Integration Messages</h2>
+<table>
+<tr><th>Reference</th><th>System</th><th>Endpoint</th><th>Direction</th><th>BE</th><th>Correlation ID</th><th>Status</th><th>Received</th></tr>
+{% for x in recent %}
+<tr>
+<td>{{x.reference}}</td><td>{{x.endpoint.system.name}}</td><td>{{x.endpoint.name}}</td>
+<td>{{x.get_direction_display}}</td><td>{% if x.organization %}BE {{x.organization.be_code}}{% else %}-{% endif %}</td>
+<td>{{x.correlation_id}}</td><td>{{x.get_status_display}}</td><td>{{x.received_at}}</td>
+</tr>
+{% empty %}<tr><td colspan="8">No integration messages.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

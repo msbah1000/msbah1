@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h1>Government Fiscal Analytics & Executive BI</h1><p>Read-optimized reporting snapshots for Government-wide and MDA fiscal analysis.</p></div>
+{% if latest %}
+<div class="grid">
+<div class="card"><div class="metric">{{summary.total_debit}}</div><div class="metric-label">Total Debit</div></div>
+<div class="card"><div class="metric">{{summary.total_credit}}</div><div class="metric-label">Total Credit</div></div>
+<div class="card"><div class="metric">{{summary.organizations}}</div><div class="metric-label">Business Entities</div></div>
+<div class="card"><div class="metric">{{summary.accounts}}</div><div class="metric-label">Accounts Reported</div></div>
+</div>
+<div class="card"><h2>Latest Snapshot — {{latest.reference}}</h2>
+<table><tr><th>KPI</th><th>Value</th><th>Status</th></tr>
+{% for x in kpis %}<tr><td>{{x.kpi.name}}</td><td>{{x.value}}</td><td>{{x.status|default:"-"}}</td></tr>
+{% empty %}<tr><td colspan="3">No KPI results.</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card">No analytics snapshot has been generated yet.</div>{% endif %}
+{% endblock %}

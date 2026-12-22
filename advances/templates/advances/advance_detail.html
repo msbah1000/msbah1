@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'advance_form' item.pk %}">{% csrf_token %}<button class="btn gold">Generate Advance Form PDF</button></form>
+<div class="card"><h1>{{item.reference}}</h1>
+<p><b>Employee:</b> {{item.employee_name}}</p><p><b>Organization:</b> {{item.organization}}</p><p><b>Purpose:</b> {{item.purpose}}</p>
+<p><b>Requested:</b> D{{item.amount_requested}}</p><p><b>Approved:</b> D{{item.amount_approved}}</p><p><b>Paid:</b> D{{item.amount_paid}}</p><p><b>Retired:</b> D{{item.amount_retired}}</p><p><b>Outstanding:</b> D{{item.outstanding_balance}}</p><p><b>Due:</b> {{item.retirement_due_date|default:"-"}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'advances:advance_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'advances:advance_approve' item.pk %}">{% csrf_token %}<button class="btn">Approve</button></form>{% endif %}
+{% if item.status == "approved" %}<form method="post" action="{% url 'advances:advance_pay' item.pk %}">{% csrf_token %}<button class="btn gold">Mark Paid</button></form>{% endif %}
+{% if item.status == "paid" or item.status == "partially_retired" or item.status == "overdue" %}<a class="btn" href="{% url 'advances:retirement_create' %}">Record Retirement</a>{% endif %}
+</div>
+<div class="card"><h2>Retirements</h2><table><tr><th>Reference</th><th>Date</th><th>Accounted</th><th>Refund</th><th>Total Retired</th><th>Status</th><th></th></tr>
+{% for x in item.retirements.all %}<tr><td>{{x.reference}}</td><td>{{x.retirement_date}}</td><td>{{x.amount_accounted_for}}</td><td>{{x.cash_refund}}</td><td>{{x.total_retired_value}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "draft" %}<form method="post" action="{% url 'advances:retirement_submit' x.pk %}">{% csrf_token %}<button class="btn">Submit</button></form>{% elif x.status == "submitted" %}<form method="post" action="{% url 'advances:retirement_approve' x.pk %}">{% csrf_token %}<button class="btn">Approve</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No retirement records.</td></tr>{% endfor %}</table></div>
+{% endblock %}

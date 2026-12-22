@@ -1,0 +1,5 @@
+<form method="get" class="card" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end">
+  <div><label>Fiscal Year</label><select name="fiscal_year"><option value="">All</option>{% for x in fiscal_years %}<option value="{{x.pk}}" {% if selected_fy and selected_fy.pk == x.pk %}selected{% endif %}>{{x}}</option>{% endfor %}</select></div>
+  <div><label>Organization</label><select name="organization"><option value="">All Government</option>{% for x in organizations %}<option value="{{x.pk}}" {% if selected_org and selected_org.pk == x.pk %}selected{% endif %}>{{x}}</option>{% endfor %}</select></div>
+  <button class="btn">Apply Filters</button>
+</form>

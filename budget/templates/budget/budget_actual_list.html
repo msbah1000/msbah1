@@ -1,0 +1,10 @@
+﻿{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Budget Actuals (CBMS Imports)</h1>
+<p>Imported budget execution actuals (GEXP/REVE/ACCY) from CBMS. Annual summary (AM1–12 sum / CY fallback), traceable by source ref. Not posted as GL journals.</p></div>
+<div class="card"><table>
+<tr><th>FY</th><th>Organization</th><th>Account</th><th>Type</th><th>Period</th><th>Amount</th><th>Source Ref</th></tr>
+{% for x in items %}<tr>
+<td>{{x.fiscal_year}}</td><td>{{x.organization}}</td><td>{{x.account}}</td><td>{{x.get_transaction_type_display}}</td><td>{{x.period_month}}</td>
+<td>D {{x.amount|floatformat:2}}</td><td style="font-size:11px">{{x.source_ref}}</td>
+</tr>{% empty %}<tr><td colspan="7">No budget actuals.</td></tr>{% endfor %}
+</table></div>{% endblock %}

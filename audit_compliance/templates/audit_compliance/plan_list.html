@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Audit Plans</h1><a class="btn gold" href="{% url 'audit_compliance:plan_create' %}">New Audit Plan</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Fiscal Year</th><th>Title</th><th>Status</th></tr>{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.fiscal_year}}</td><td>{{x.title}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="4">No audit plans.</td></tr>{% endfor %}</table></div>{% endblock %}

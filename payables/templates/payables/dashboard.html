@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h1>Accounts Payable</h1><p>Supplier sub-ledger integrated with General Ledger.</p><a class="btn" href="{% url 'payables:invoice_list' %}">Supplier Invoices</a><a class="btn" href="{% url 'payables:voucher_list' %}">Payment Vouchers</a><a class="btn gold" href="{% url 'payables:ageing' %}">AP Ageing</a></div>
+<div class="card"><h1>Accounts Payable</h1>
+<a class="btn gold" href="{% url 'payables:invoice_create' %}">New Supplier Invoice</a>
+<a class="btn" href="{% url 'payables:invoice_list' %}">Invoices</a>
+<a class="btn gray" href="{% url 'payables:voucher_list' %}">Payment Vouchers</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{invoice_count}}</div>Invoices</div>
+<div class="card"><div class="metric">{{invoice_exceptions}}</div>Match Exceptions</div>
+<div class="card"><div class="metric">{{approved_invoices}}</div>Approved Invoices</div>
+<div class="card"><div class="metric">{{voucher_count}}</div>Payment Vouchers</div>
+<div class="card"><div class="metric">{{authorized_vouchers}}</div>Authorized</div>
+</div>
+<div class="card"><h2>Recent Invoices</h2><table><tr><th>Reference</th><th>Supplier</th><th>Invoice No.</th><th>Gross</th><th>Status</th></tr>
+{% for x in recent_invoices %}<tr><td><a href="{% url 'payables:invoice_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.supplier}}</td><td>{{x.supplier_invoice_number}}</td><td>{{x.gross_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="5">No invoices.</td></tr>{% endfor %}</table></div>
+{% endblock %}

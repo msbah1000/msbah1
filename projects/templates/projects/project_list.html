@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Project Register</h1><a class="btn gold" href="{% url 'projects:project_create' %}">New Project</a></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Organization</th><th>Programme</th><th>Budget</th><th>Available Funds</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'projects:project_detail' x.pk %}">{{x.project_code}}</a></td><td>{{x.name}}</td><td>{{x.organization}}</td><td>{{x.programme|default:"-"}}</td><td>{{x.approved_budget}}</td><td>{{x.available_funds}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No projects.</td></tr>{% endfor %}</table></div>{% endblock %}

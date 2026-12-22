@@ -1,0 +1,68 @@
+GIFMIS PHASE 34 — YEAR-END CLOSING, APPROPRIATION ACCOUNTS,
+FINANCIAL STATEMENT NOTES & CERTIFICATION
+===========================================================
+
+IMPORTANT
+---------
+This is an upgrade patch for the existing GIFMIS project.
+It introduces a new Django app named `year_end`.
+
+1. BACK UP FIRST
+----------------
+Copy-Item .\db.sqlite3 .\db_before_phase34.sqlite3
+
+2. EXTRACT
+----------
+Extract/copy the `year_end` folder into:
+C:\Users\xdr\Documents\projects\gifmis2\
+
+3. REGISTER APP
+---------------
+In config/settings.py, add:
+    "year_end",
+
+to INSTALLED_APPS.
+
+4. CREATE MIGRATION
+-------------------
+python manage.py check
+python manage.py makemigrations year_end
+python manage.py migrate --plan
+python manage.py migrate
+
+5. VERIFY
+---------
+python manage.py showmigrations year_end
+python manage.py check
+python manage.py test year_end
+python manage.py test
+
+6. YEAR-END READINESS
+---------------------
+python manage.py check_year_end_readiness --year 2026
+
+PHASE 34 CORE CONTROLS
+----------------------
+- MDA year-end checklist
+- Accounting-period final close
+- Controlled period reopening
+- Independent reopening approval
+- Fiscal-year closing validation
+- Independent fiscal-year approval
+- Appropriation immutable snapshot foundation
+- Financial statement notes
+- Certified financial-statement snapshots
+- Audit history for period/year closure
+
+IMPORTANT DESIGN NOTE
+---------------------
+This patch deliberately does not automatically claim IPSAS compliance.
+Statement notes, accounting policies and mappings remain configurable and
+must be approved by the competent Government accounting authorities.
+
+NEXT INTEGRATION
+----------------
+After the core migration/tests pass, integrate year_end URLs/views/templates
+into the existing GIFMIS sidebar and extend the close validator with live
+Treasury, AP/AR, Payroll, Assets, Debt, Commitments and Phase 33 consolidation
+status checks.

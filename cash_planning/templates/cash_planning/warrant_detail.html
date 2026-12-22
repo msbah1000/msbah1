@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Organization:</b> {{item.organization}}</p><p><b>Quarter:</b> Q{{item.quarter}}</p><p><b>Requested:</b> D{{item.amount_requested}}</p><p><b>Approved:</b> D{{item.amount_approved}}</p><p><b>Released:</b> D{{item.amount_released}}</p><p><b>Unreleased:</b> D{{item.unreleased_balance}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'cash_planning:warrant_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit Warrant</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'cash_planning:warrant_approve' item.pk %}">{% csrf_token %}<button class="btn">Approve Warrant</button></form>{% endif %}
+{% if item.status == "approved" %}<a class="btn gold" href="{% url 'cash_planning:release_create' %}">Create Monthly Release</a>{% endif %}
+</div>
+<div class="card"><h2>Monthly Releases</h2><table><tr><th>Reference</th><th>Month</th><th>Amount</th><th>Status</th><th></th></tr>{% for x in item.monthly_releases.all %}<tr><td>{{x.reference}}</td><td>{{x.month_number}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "draft" %}<form method="post" action="{% url 'cash_planning:release_execute' x.pk %}">{% csrf_token %}<button class="btn">Release</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No releases.</td></tr>{% endfor %}</table></div>{% endblock %}

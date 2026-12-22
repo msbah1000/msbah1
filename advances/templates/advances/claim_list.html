@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Staff Claims</h1><a class="btn gold" href="{% url 'advances:claim_create' %}">New Staff Claim</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Employee</th><th>Organization</th><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.employee_name}}</td><td>{{x.organization}}</td><td>{{x.claim_date}}</td><td>{{x.description}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No staff claims.</td></tr>{% endfor %}</table></div>{% endblock %}

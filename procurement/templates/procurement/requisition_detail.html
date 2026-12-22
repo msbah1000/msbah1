@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Organization:</b> {{item.organization}}</p><p><b>Purpose:</b> {{item.purpose}}</p><p><b>Total:</b> D{{item.total_amount}}</p><p><b>Status:</b> {{item.get_status_display}}</p><p><b>Commitment:</b> {{item.commitment|default:"-"}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'procurement:requisition_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'procurement:requisition_approve' item.pk %}">{% csrf_token %}<button class="btn">Approve & Reserve Budget</button></form>{% endif %}
+{% if item.status == "approved" %}<a class="btn gold" href="{% url 'procurement:po_create' item.pk %}">Create Purchase Order</a>{% endif %}</div>
+<div class="card"><h2>Items</h2><table><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Est. Price</th><th>Total</th></tr>{% for x in item.items.all %}<tr><td>{{x.description}}</td><td>{{x.quantity}}</td><td>{{x.unit}}</td><td>{{x.estimated_unit_price}}</td><td>{{x.line_total}}</td></tr>{% endfor %}</table></div>{% endblock %}

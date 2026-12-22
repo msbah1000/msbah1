@@ -1,0 +1,68 @@
+GIFMIS PHASE 36 — LIVE CONTROL ENFORCEMENT & CONTINUOUS MONITORING
+=================================================================
+
+Prerequisite
+------------
+Install the CORRECTED Phase 35 internal_controls app first.
+
+Back up
+-------
+Copy-Item .\db.sqlite3 .\db_before_phase36.sqlite3
+Copy-Item .\payables\services.py .\payables\services_before_phase36.py
+Copy-Item .\treasury\services.py .\treasury\services_before_phase36.py
+Copy-Item .\ledger\services.py .\ledger\services_before_phase36.py
+
+Copy files
+----------
+Copy this patch over the GIFMIS project root.
+
+Register URL
+------------
+In config/urls.py add:
+    path("internal-controls/", include("internal_controls.urls")),
+
+Ensure imports include:
+    from django.urls import include, path
+
+No new Phase 36 models are introduced, so normally no new migration is required
+after the corrected Phase 35 migration.
+
+Seed controls
+-------------
+python manage.py seed_internal_controls
+python manage.py seed_phase36_controls
+
+Verify
+------
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test internal_controls
+python manage.py test
+
+Continuous control scan
+-----------------------
+python manage.py scan_internal_controls
+
+Dashboard
+---------
+http://127.0.0.1:8000/internal-controls/
+
+LIVE ENFORCEMENT
+----------------
+Phase 36 wires internal_controls.services.enforce_sod() into:
+- MDA payment voucher approvals
+- AGD payment voucher approvals
+- Treasury payment batch approval/release
+- Bank reconciliation review/approval
+- General Ledger manual journal approval/posting
+
+Continuous monitoring scans:
+- duplicate supplier invoices
+- unmatched bank transactions
+- released payments awaiting bank confirmation
+
+IMPORTANT
+---------
+If your current payables/services.py, treasury/services.py, or ledger/services.py
+has been manually changed after Phase 33, compare before overwriting. The patch
+contains the Phase 33/32 integrated versions plus Phase 36 control hooks.

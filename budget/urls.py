@@ -1,0 +1,40 @@
+"""Module: urls.
+"""
+from django.urls import path
+from . import views
+app_name = "budget"
+urlpatterns = [
+    path("", views.dashboard, name="dashboard"),
+    path("programmes/", views.programme_list, name="programme_list"),
+    path("programmes/new/", views.programme_create, name="programme_create"),
+    path("versions/", views.version_list, name="version_list"),
+    path("versions/new/", views.version_create, name="version_create"),
+    path("versions/<int:pk>/", views.version_detail, name="version_detail"),
+    path("versions/<int:version_pk>/lines/new/", views.line_create, name="line_create"),
+    path("ceilings/", views.ceiling_list, name="ceiling_list"),
+    path("ceilings/new/", views.ceiling_create, name="ceiling_create"),
+    path("submissions/", views.submission_list, name="submission_list"),
+    path("submissions/new/", views.submission_create, name="submission_create"),
+    path("submissions/<int:pk>/submit/", views.submission_submit, name="submission_submit"),
+    path("appropriations/", views.appropriation_list, name="appropriation_list"),
+    path("appropriations/new/", views.appropriation_create, name="appropriation_create"),
+    path("releases/", views.release_list, name="release_list"),
+    path("releases/new/", views.release_create, name="release_create"),
+    path("warrant-releases/", views.warrant_release_list, name="warrant_release_list"),
+    path("actuals/", views.budget_actual_list, name="budget_actual_list"),
+    path("virements/", views.virement_list, name="virement_list"),
+    path("virements/new/", views.virement_create, name="virement_create"),
+    path("virements/<int:pk>/submit/", views.virement_submit, name="virement_submit"),
+    path("virements/<int:pk>/approve/", views.virement_approve, name="virement_approve"),
+    path("supplementary/", views.supplementary_list, name="supplementary_list"),
+    path("supplementary/new/", views.supplementary_create, name="supplementary_create"),
+    path("supplementary/<int:pk>/submit/", views.supplementary_submit, name="supplementary_submit"),
+    path("supplementary/<int:pk>/approve/", views.supplementary_approve, name="supplementary_approve"),
+    path("sub-budgets/", views.sub_budget_list, name="sub_budget_list"),
+    path("sub-budgets/new/", views.sub_budget_create, name="sub_budget_create"),
+    path("sub-budgets/new/<int:version_pk>/", views.sub_budget_create, name="sub_budget_create_for_version"),
+    path("sub-budgets/<int:pk>/", views.sub_budget_detail, name="sub_budget_detail"),
+    path("sub-sub-budget-entities/", views.sub_sub_budget_entity_list, name="sub_sub_budget_entity_list"),
+    path("sub-sub-budget-entities/new/", views.sub_sub_budget_entity_create, name="sub_sub_budget_entity_create"),
+    path("sub-sub-budget-entities/new/<int:sub_budget_pk>/", views.sub_sub_budget_entity_create, name="sub_sub_budget_entity_create_for_sub_budget"),
+]

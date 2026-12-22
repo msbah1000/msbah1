@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="card hero"><div><h1>My Workflow</h1><p class="subtle">Central work queue for approvals, reviews and authorizations.</p></div>
+<div><a class="btn gold" href="{% url 'workflow_engine:task_list' %}">My Tasks</a><a class="btn" href="{% url 'workflow_engine:delegation_list' %}">Delegations</a><a class="btn gray" href="{% url 'workflow_engine:history' %}">History</a></div></div>
+<div class="grid">
+<div class="card"><div class="metric">{{pending_count}}</div><div class="metric-label">Pending Tasks</div></div>
+<div class="card"><div class="metric">{{started}}</div><div class="metric-label">Transactions Started</div></div>
+<div class="card"><div class="metric">{{approved}}</div><div class="metric-label">Approved</div></div>
+<div class="card"><div class="metric">{{returned}}</div><div class="metric-label">Returned</div></div>
+</div>
+<div class="card"><h2>My Pending Tasks</h2><table><tr><th>Transaction</th><th>Type</th><th>Step</th><th>Amount</th><th>Due</th><th></th></tr>
+{% for x in my_tasks %}<tr><td>{{x.instance.transaction_reference}}</td><td>{{x.instance.transaction_type}}</td><td>{{x.step.name}}</td><td>{{x.instance.amount}}</td><td>{{x.due_at|default:"-"}}</td><td><a class="btn" href="{% url 'workflow_engine:task_detail' x.pk %}">Open</a></td></tr>{% empty %}<tr><td colspan="6">No pending tasks.</td></tr>{% endfor %}</table></div>
+{% endblock %}

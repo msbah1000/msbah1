@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Warrant Releases (CBMS Imports)</h1>
+<p>Imported cash/warrant releases from CBMS. Source-tagged records.</p></div>
+<div class="card"><table>
+<tr><th>Reference</th><th>FY</th><th>Date</th><th>Month</th><th>Amount</th><th>Available</th><th>Balance</th><th>Status</th><th>Source</th><th>Notes</th></tr>
+{% for x in items %}<tr>
+<td>{{x.reference}}</td><td>{{x.fiscal_year}}</td><td>{{x.release_date|default:""}}</td><td>{{x.month}}</td>
+<td>D {{x.amount|floatformat:2}}</td><td>D {{x.funds_available|floatformat:2}}</td><td>D {{x.release_balance|floatformat:2}}</td>
+<td>{{x.get_status_display}}</td><td>{{x.source_system}} {{x.source_id}}</td><td>{{x.notes|truncatechars:60}}</td>
+</tr>{% empty %}<tr><td colspan="10">No warrant releases.</td></tr>{% endfor %}
+</table></div>{% endblock %}

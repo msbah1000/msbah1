@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Corrective Actions</h1><a class="btn gold" href="{% url 'audit_compliance:action_create' %}">New Corrective Action</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Finding</th><th>Owner</th><th>Due Date</th><th>Status</th><th>Completion</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.finding}}</td><td>{{x.owner_name}}</td><td>{{x.due_date}}</td><td>{{x.get_status_display}}</td><td>{{x.completion_date|default:"-"}}</td></tr>{% empty %}<tr><td colspan="6">No corrective actions.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Revenue Collections</h1><a class="btn gold" href="{% url 'revenue:collection_create' %}">Record Collection</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Payer</th><th>Assessment</th><th>Amount</th><th>Method</th><th>Receipt</th><th>GL Posted</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'revenue:collection_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.assessment.payer}}</td><td>{{x.assessment}}</td><td>{{x.amount}}</td><td>{{x.get_payment_method_display}}</td><td>{{x.receipt.receipt_number|default:"-"}}</td><td>{{x.posted_to_ledger|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="7">No collections.</td></tr>{% endfor %}
+</table></div>{% endblock %}

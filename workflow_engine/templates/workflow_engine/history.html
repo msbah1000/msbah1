@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>My Workflow History</h1></div>
+<div class="card"><table><tr><th>Reference</th><th>Transaction</th><th>Amount</th><th>Status</th><th>Started</th><th>Completed</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.transaction_reference}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td><td>{{x.initiated_at}}</td><td>{{x.completed_at|default:"-"}}</td></tr>{% empty %}<tr><td colspan="6">No workflow history.</td></tr>{% endfor %}</table></div>{% endblock %}

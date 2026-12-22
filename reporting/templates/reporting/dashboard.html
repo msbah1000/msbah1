@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Financial Reporting & Executive Dashboard</h1>
+<a class="btn" href="{% url 'reporting:trial_balance' %}">Trial Balance</a>
+<a class="btn" href="{% url 'reporting:financial_statements' %}">Financial Statements</a>
+<a class="btn" href="{% url 'reporting:mapped_statements' %}">Statutory Statements</a>
+<a class="btn" href="{% url 'reporting:budget_actual' %}">Budget vs Actual</a>
+{% if current_user_is_agd %}<a class="btn gold" href="{% url 'reporting:consolidation_runs' %}">Government Consolidation</a>{% endif %}
+<a class="btn" href="{% url 'reporting:budget_execution' %}">Budget Execution</a>
+<a class="btn gray" href="{% url 'reporting:treasury' %}">Treasury</a></div>
+{% include "reporting/_filters.html" %}
+<div class="grid">
+<div class="card"><div class="metric">D{{snapshot.performance.revenue}}</div>Revenue</div>
+<div class="card"><div class="metric">D{{snapshot.performance.expense}}</div>Expense</div>
+<div class="card"><div class="metric">D{{snapshot.performance.surplus_deficit}}</div>Surplus / Deficit</div>
+<div class="card"><div class="metric">D{{snapshot.cash_total}}</div>Treasury Cash</div>
+<div class="card"><div class="metric">D{{snapshot.budget.available}}</div>Available Budget</div>
+<div class="card"><div class="metric">D{{snapshot.debt.outstanding}}</div>Outstanding Debt</div>
+</div>
+<div class="grid">
+<div class="card"><h3>Revenue Performance</h3><p>Assessed: D{{snapshot.revenue.assessed}}</p><p>Collected: D{{snapshot.revenue.collected}}</p><p>Outstanding: D{{snapshot.revenue.outstanding}}</p></div>
+<div class="card"><h3>Payroll</h3><p>Gross: D{{snapshot.payroll.gross}}</p><p>Deductions: D{{snapshot.payroll.deductions}}</p><p>Net: D{{snapshot.payroll.net}}</p></div>
+<div class="card"><h3>Assets</h3><p>Acquisition: D{{snapshot.assets.acquisition}}</p><p>Depreciation: D{{snapshot.assets.depreciation}}</p><p>NBV: D{{snapshot.assets.nbv}}</p></div>
+<div class="card"><h3>Projects</h3><p>Approved: D{{snapshot.projects.approved_budget}}</p><p>Disbursed: D{{snapshot.projects.disbursed}}</p><p>Expenditure: D{{snapshot.projects.expenditure}}</p></div>
+<div class="card"><h3>Advances</h3><p>Outstanding: D{{snapshot.advances.outstanding}}</p><p>Overdue: {{snapshot.advances.overdue}}</p></div>
+<div class="card"><h3>Imported CBMS Actuals</h3><p>GEXP: D{{snapshot.imported_actuals.gexp|floatformat:2}}</p><p>REVE: D{{snapshot.imported_actuals.reve|floatformat:2}}</p><p>Records: {{snapshot.imported_actuals.count}}</p><p><a href="{% url 'budget:budget_actual_list' %}">View actuals</a></p></div>
+<div class="card"><h3>Imported CBMS Releases</h3><p>Total released: D{{snapshot.imported_releases.total|floatformat:2}}</p><p>Records: {{snapshot.imported_releases.count}}</p><p><a href="{% url 'budget:warrant_release_list' %}">View releases</a></p></div>
+</div>
+{% endblock %}

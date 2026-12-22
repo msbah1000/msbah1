@@ -1,0 +1,7 @@
+"""Module: apps.
+"""
+from django.apps import AppConfig
+class WorkflowConfig(AppConfig):
+    """WorkflowConfig."""
+    default_auto_field='django.db.models.BigAutoField'
+    name='workflow'

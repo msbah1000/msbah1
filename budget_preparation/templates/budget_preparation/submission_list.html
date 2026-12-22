@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Ministry / Agency Budget Submissions</h1><a class="btn gold" href="{% url 'budget_preparation:submission_create' %}">New Submission</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Cycle</th><th>Organization</th><th>Ceiling</th><th>Request</th><th>Variance</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'budget_preparation:submission_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.cycle.fiscal_year}}</td><td>{{x.organization}}</td><td>{{x.ceiling}}</td><td>{{x.total_request}}</td><td>{{x.variance_to_ceiling}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No submissions.</td></tr>{% endfor %}</table></div>{% endblock %}

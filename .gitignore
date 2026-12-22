@@ -1,0 +1,45 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases and backups
+*.sqlite3
+*.sqlite3-*
+*.db
+*.dump
+*.sql.gz
+
+# User-uploaded content and generated assets
+/media/
+/staticfiles/
+/uploads/
+
+# Local support materials and migration repair snapshots
+/support_files/
+/payables_migrations_backup/
+/payables_migrations_before_repair/
+/treasury_migrations_backup/
+/treasury_migrations_before_repair/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and editor/OS files
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

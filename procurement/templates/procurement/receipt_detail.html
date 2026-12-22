@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>PO:</b> {{item.purchase_order}}</p><p><b>Date:</b> {{item.received_date}}</p><p><b>Delivery Note:</b> {{item.delivery_note|default:"-"}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'procurement:receipt_confirm' item.pk %}">{% csrf_token %}<button class="btn gold">Confirm Receipt</button></form>{% endif %}</div>
+<div class="card"><table><tr><th>PO Item</th><th>Received</th><th>Accepted</th><th>Rejected</th></tr>{% for x in item.items.all %}<tr><td>{{x.po_item.description}}</td><td>{{x.quantity_received}}</td><td>{{x.accepted_quantity}}</td><td>{{x.rejected_quantity}}</td></tr>{% endfor %}</table></div>{% endblock %}

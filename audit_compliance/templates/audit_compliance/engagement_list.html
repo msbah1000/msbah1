@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Audit Engagements</h1><a class="btn gold" href="{% url 'audit_compliance:engagement_create' %}">New Engagement</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Organization</th><th>Title</th><th>Type</th><th>Lead Auditor</th><th>Start</th><th>End</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.organization}}</td><td>{{x.title}}</td><td>{{x.get_audit_type_display}}</td><td>{{x.lead_auditor}}</td><td>{{x.start_date}}</td><td>{{x.end_date}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="8">No engagements.</td></tr>{% endfor %}</table></div>{% endblock %}

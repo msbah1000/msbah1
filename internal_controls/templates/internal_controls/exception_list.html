@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>Control Exception Register</h1>
+<form method="get">
+<select name="severity">
+<option value="">All Severities</option>
+<option value="block">Block</option><option value="exception">Exception</option>
+<option value="warning">Warning</option><option value="info">Information</option>
+</select>
+<select name="status">
+<option value="">All Statuses</option>
+<option value="open">Open</option><option value="investigating">Investigating</option>
+<option value="resolved">Resolved</option><option value="waived">Waived</option>
+<option value="closed">Closed</option>
+</select>
+<button class="btn">Filter</button>
+</form>
+</div>
+<div class="card"><table>
+<tr><th>Reference</th><th>BE</th><th>Rule</th><th>Module</th><th>Transaction</th><th>Severity</th><th>Detected</th><th>Status</th></tr>
+{% for x in items %}
+<tr><td>{{x.reference}}</td><td>{% if x.organization %}BE {{x.organization.be_code}}{% else %}-{% endif %}</td>
+<td>{{x.rule.code|default:"-"}}</td><td>{{x.module}}</td><td>{{x.transaction_reference|default:"-"}}</td>
+<td>{{x.get_severity_display}}</td><td>{{x.detected_at}}</td><td>{{x.get_status_display}}</td></tr>
+{% empty %}<tr><td colspan="8">No control exceptions.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

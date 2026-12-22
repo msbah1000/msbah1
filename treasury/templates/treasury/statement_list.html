@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Bank Statements</h1><a class="btn gold" href="{% url 'treasury:statement_import' %}">Import CSV</a><a class="btn" href="{% url 'treasury:statement_create' %}">Manual Statement</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Bank Account</th><th>Date</th><th>Opening</th><th>Closing</th><th>Status</th><th>Reconcile</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'treasury:statement_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.bank_account}}</td><td>{{x.statement_date}}</td><td>{{x.opening_balance}}</td><td>{{x.closing_balance}}</td><td>{{x.get_status_display}}</td><td>{% if x.status != "reconciled" %}<a class="btn" href="{% url 'treasury:reconciliation_build' x.pk %}">Prepare</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No bank statements.</td></tr>{% endfor %}
+</table></div>{% endblock %}

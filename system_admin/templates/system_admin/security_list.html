@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>User Security Profiles</h1></div>
+<div class="card"><table><tr><th>User</th><th>MFA Required</th><th>MFA Enrolled</th><th>Locked</th><th>Failed Logins</th><th>Session Timeout</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.user}}</td><td>{{x.mfa_required|yesno:"Yes,No"}}</td><td>{{x.mfa_enrolled|yesno:"Yes,No"}}</td><td>{{x.account_locked|yesno:"Yes,No"}}</td><td>{{x.failed_login_count}}</td><td>{{x.session_timeout_minutes}} min</td><td><a href="{% url 'system_admin:security_edit' x.pk %}">Edit</a></td></tr>{% empty %}<tr><td colspan="7">No profiles.</td></tr>{% endfor %}</table></div>{% endblock %}

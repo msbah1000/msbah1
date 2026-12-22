@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Accounting Classifications</h1><a class="btn gold" href="{% url 'coa:dimension_create' %}">New Classification</a>
+<form method="get" style="margin-top:12px"><select name="type" onchange="this.form.submit()"><option value="">All Types</option>{% for code,name in dimension_types %}<option value="{{code}}" {% if selected_type == code %}selected{% endif %}>{{name}}</option>{% endfor %}</select></form></div>
+<div class="card"><table><tr><th>Type</th><th>Code</th><th>Name</th><th>Scope</th><th>Parent</th><th>Level</th><th>Active</th></tr>
+{% for x in items %}<tr><td>{{x.get_dimension_type_display}}</td><td>{{x.code}}</td><td>{{x.name}}</td><td>{% if x.organization %}BE {{x.organization.be_code}}{% else %}Government-wide{% endif %}</td><td>{{x.parent|default:"-"}}</td><td>{{x.level}}</td><td>{{x.active|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="7">No classifications.</td></tr>{% endfor %}
+</table></div>{% endblock %}

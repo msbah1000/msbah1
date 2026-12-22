@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{% if agd_view %}BE 00 — Government Payment Voucher Queue{% else %}My MDA Payment Vouchers{% endif %}</h1>
+  {% if current_be %}
+    <p>
+      Signed-in Business Entity:
+      <b>BE {{ current_be.be_code }} — {{ current_be.name }}</b>
+    </p>
+  {% endif %}
+</div>
+
+<div class="card">
+<table>
+  <tr>
+    <th>Voucher</th>
+    <th>Originating BE</th>
+    <th>Ministry / MDA</th>
+    <th>Payee</th>
+    <th>Amount Incl. Tax/VAT</th>
+    <th>Net</th>
+    <th>Status</th>
+  </tr>
+  {% for x in items %}
+  <tr>
+    <td><a href="{% url 'payables:voucher_detail' x.pk %}">{{ x.reference }}</a></td>
+    <td>BE {{ x.organization.be_code }}</td>
+    <td>{{ x.organization.name }}</td>
+    <td>{{ x.payee_name }}</td>
+    <td>{{ x.amount_including_tax }}</td>
+    <td>{{ x.net_amount }}</td>
+    <td>{{ x.get_status_display }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="7">No payment vouchers available for this Business Entity / queue.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

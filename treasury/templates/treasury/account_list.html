@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Bank Account Registry</h1>{% if current_user_is_agd %}<a class="btn gold" href="{% url 'treasury:account_create' %}">New Bank Account</a>{% endif %}</div>
+<div class="card"><table><tr><th>Code</th><th>Bank / Account</th><th>BE</th><th>Type</th><th>TSA Member</th><th>GL Account</th><th>Currency</th><th>Balance</th><th>Minimum Buffer</th><th>Last Reconciled</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.account_code}}</td><td>{{x.bank_name}}<br><small>{{x.account_name}}</small></td><td>{% if x.organization %}BE {{x.organization.be_code}}{% else %}Central{% endif %}</td><td>{{x.get_account_type_display}}</td><td>{{x.is_tsa_member|yesno:"Yes,No"}}</td><td>{{x.gl_account|default:"-"}}</td><td>{{x.currency}}</td><td>{{x.current_balance}}</td><td>{{x.minimum_operating_balance}}</td><td>{{x.last_reconciled_date|default:"-"}}</td><td>{{x.get_status_display}}</td></tr>
+{% empty %}<tr><td colspan="11">No Government bank accounts.</td></tr>{% endfor %}
+</table></div>{% endblock %}

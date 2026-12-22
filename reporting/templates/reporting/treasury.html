@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Treasury Cash Position</button>
+<div class="card"><h1>Treasury Cash Position</h1></div>{% include "reporting/_filters.html" %}
+<div class="card"><div class="metric">D{{total}}</div>Total GMD Recorded Cash</div>
+<div class="card"><table><tr><th>Account</th><th>Type</th><th>Currency</th><th>Balance</th></tr>{% for x in rows %}<tr><td>{{x.account}}</td><td>{{x.type}}</td><td>{{x.currency}}</td><td>{{x.balance}}</td></tr>{% empty %}<tr><td colspan="4">No active bank accounts.</td></tr>{% endfor %}</table></div>{% endblock %}

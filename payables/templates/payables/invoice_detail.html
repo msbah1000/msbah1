@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1>
+<p><b>Supplier:</b> {{item.supplier}}</p><p><b>Supplier Invoice No:</b> {{item.supplier_invoice_number}}</p>
+<p><b>PO:</b> {{item.purchase_order}}</p><p><b>Gross:</b> D{{item.gross_amount}}</p><p><b>Tax:</b> D{{item.tax_amount}}</p>
+<p><b>Retention:</b> D{{item.retention_amount}}</p><p><b>Other Deductions:</b> D{{item.other_deductions}}</p><p><b>Net:</b> D{{item.net_amount}}</p>
+<p><b>Status:</b> {{item.get_status_display}}</p><p><b>Match Notes:</b> {{item.match_notes|default:"Not checked"}}</p>
+{% if item.status == "draft" or item.status == "exception" %}<form method="post" action="{% url 'payables:invoice_match' item.pk %}">{% csrf_token %}<button class="btn">Run Three-Way Match</button></form>{% endif %}
+{% if item.status == "matched" %}<form method="post" action="{% url 'payables:invoice_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit Invoice</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'payables:invoice_approve' item.pk %}">{% csrf_token %}<button class="btn">Approve Invoice</button></form>{% endif %}
+{% if item.status == "approved" %}<a class="btn gold" href="{% url 'payables:voucher_create' item.pk %}">Create Payment Voucher</a>{% endif %}
+</div>
+{% if item.match_result %}
+<div class="card"><h2>Three-Way Match</h2><table><tr><th>PO Amount</th><th>Received Value</th><th>Invoice Amount</th><th>Result</th></tr>
+<tr><td>{{item.match_result.po_amount}}</td><td>{{item.match_result.received_value}}</td><td>{{item.match_result.invoice_amount}}</td><td>{{item.match_result.get_result_display}}</td></tr></table></div>
+{% endif %}
+{% endblock %}

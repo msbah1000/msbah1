@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1>
+<p><b>Organization:</b> {{item.organization}}</p><p><b>Fiscal Year:</b> {{item.fiscal_year}}</p><p><b>Budget Line:</b> {{item.budget_line}}</p>
+<p><b>Description:</b> {{item.description}}</p><p><b>Type:</b> {{item.get_commitment_type_display}}</p>
+<p><b>Amount:</b> D{{item.amount}}</p><p><b>Liquidated:</b> D{{item.liquidated_amount}}</p><p><b>Outstanding:</b> D{{item.outstanding_amount}}</p>
+<p><b>Status:</b> {{item.get_status_display}}</p><p><b>Available Budget Now:</b> D{{available_budget}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'commitments:submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit for Approval</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'commitments:approve' item.pk %}">{% csrf_token %}<button class="btn">Approve Commitment</button></form>{% endif %}
+</div>
+{% if item.status == "approved" or item.status == "partially_liquidated" %}
+<div class="card"><h2>Liquidate Commitment</h2><form method="post" action="{% url 'commitments:liquidate' item.pk %}">{% csrf_token %}{{liq_form.as_p}}<button class="btn">Record Liquidation</button></form></div>
+{% endif %}
+<div class="card"><h2>Liquidation History</h2><table><tr><th>Reference</th><th>Amount</th><th>Source</th><th>Date</th></tr>
+{% for x in item.liquidations.all %}<tr><td>{{x.reference}}</td><td>{{x.amount}}</td><td>{{x.source_module}} {{x.source_reference}}</td><td>{{x.processed_at}}</td></tr>{% empty %}<tr><td colspan="4">No liquidation recorded.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIFMIS — Consolidated System User Manual</title>
+<style>
+  :root {
+    --navy:#062651; --blue:#165DFF; --gold:#f2c400; --green:#0aa34f;
+    --red:#d9252d; --muted:#64748b; --bg:#f6f9fd; --card:#ffffff;
+    --line:#dce5f0; --ink:#102a5a;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:"Segoe UI",Arial,sans-serif; line-height:1.6; color:#334155; margin:0; padding:0; background:var(--bg); }
+  .manual-container { max-width:1200px; margin:0 auto; padding:24px; }
+  .manual-header { background:linear-gradient(135deg,#062651 0%,#0b4180 100%); color:#fff; padding:40px; border-radius:16px; margin-bottom:30px; box-shadow:0 8px 32px rgba(6,38,81,0.3); }
+  .manual-header h1 { margin:0 0 12px; font-size:32px; }
+  .manual-header .subtitle { font-size:16px; opacity:0.9; }
+  .manual-header .meta { margin-top:16px; font-size:13px; opacity:0.85; display:flex; gap:24px; flex-wrap:wrap; }
+  .toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:30px; box-shadow:0 4px 12px rgba(10,44,92,0.06); }
+  .toc h2 { margin-top:0; color:var(--navy); font-size:20px; border-bottom:2px solid var(--gold); padding-bottom:8px; }
+  .toc ul { list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .toc li { margin:0; }
+  .toc a { color:#165DFF; text-decoration:none; padding:8px 12px; border-radius:6px; display:block; background:#f8fafc; border:1px solid #e2e8f0; }
+  .toc a:hover { background:#eef4ff; border-color:#165DFF; }
+  .module { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:30px; overflow:hidden; box-shadow:0 4px 12px rgba(10,44,92,0.06); }
+  .module-header { background:var(--navy); color:#fff; padding:16px 24px; }
+  .module-header h2 { margin:0; font-size:20px; }
+  .module-body { padding:24px; }
+  .module-body h3 { color:var(--navy); font-size:16px; margin-top:20px; margin-bottom:8px; }
+  .module-body p { margin:8px 0; }
+  .field-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+  .field-table th { background:#f6f9fd; color:#334d70; text-align:left; padding:8px 10px; border:1px solid var(--line); font-size:12px; }
+  .field-table td { padding:8px 10px; border:1px solid var(--line); }
+  .field-table tr:nth-child(even) { background:#f8fafc; }
+  .proc-step { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:8px 0; }
+  .proc-step b { color:var(--navy); }
+  .screenshot { border:1px solid var(--line); border-radius:8px; background:#f1f5f9; padding:16px; margin:12px 0; text-align:center; color:var(--muted); font-style:italic; font-size:13px; }
+  .screenshot b { color:var(--ink); font-style:normal; }
+  .callout { background:#fffbeb; border-left:4px solid var(--gold); padding:12px 16px; margin:12px 0; border-radius:0 8px 8px 0; }
+  .callout.warning { background:#fef3e2; border-left-color:#f67800; }
+  .callout.info { background:#eef4ff; border-left-color:#165DFF; }
+  .callout b { display:block; margin-bottom:4px; }
+  .nav-flow { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:13px; }
+  .nav-flow .step { background:#165DFF; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; }
+  .nav-flow .arrow { color:var(--muted); }
+  .console { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8px; font-family:"Courier New",monospace; font-size:12px; margin:12px 0; overflow-x:auto; }
+  .console .prompt { color:#58a6ff; }
+  .console .output { color:#7ee787; margin-left:20px; }
+  .footer { margin-top:40px; padding:24px; background:var(--navy); color:#fff; border-radius:12px; text-align:center; font-size:13px; }
+  h1,h2,h3 { color:var(--ink); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:bold; margin-right:6px; }
+  .badge.mod { background:#165DFF; color:#fff; }
+  .badge.rep { background:#0aa34f; color:#fff; }
+  .badge.admin { background:#8d22b3; color:#fff; }
+  .badge.treasury { background:#f67800; color:#fff; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:768px) { .two-col { grid-template-columns:1fr; } .manual-container { padding:12px; } }
+  @media print { body { background:#fff; } .module { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="manual-container">
+
+  <div class="manual-header">
+    <h1>GIFMIS — Government Integrated Financial Management Information System</h1>
+    <div class="subtitle">Consolidated System User Manual — Republic of The Gambia</div>
+    <div class="meta">
+      <span><b>Version:</b> 2.0.0</span>
+      <span><b>Fiscal Year:</b> 2027</span>
+      <span><b>Base Currency:</b> Dalasi (GMD)</span>
+      <span><b>Central Payment Centre:</b> BE 00</span>
+      <span><b>AGD:</b> BE 03</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ul>
+      <li><a href="#getting-started">1. Getting Started</a></li>
+      <li><a href="#portal">2. Portal &amp; Dashboard</a></li>
+      <li><a href="#organizations">3. Organizations &amp; Tenancy</a></li>
+      <li><a href="#coa">4. Chart of Accounts (CoA)</a></li>
+      <li><a href="#budget-prep">5. Budget Preparation</a></li>
+      <li><a href="#budget-exec">6. Budget Execution &amp; Commitment Control</a></li>
+      <li><a href="#procurement">7. Procurement</a></li>
+      <li><a href="#payables">8. Accounts Payable (Payment Vouchers)</a></li>
+      <li><a href="#receivables">9. Accounts Receivable</a></li>
+      <li><a href="#revenue">10. Revenue Management</a></li>
+      <li><a href="#revenue-admin">11. Revenue Administration (Tax)</a></li>
+      <li><a href="#treasury">12. Treasury &amp; Bank Management</a></li>
+      <li><a href="#ledger">13. General Ledger</a></li>
+      <li><a href="#reporting">14. Reporting &amp; Consolidation</a></li>
+      <li><a href="#payroll">15. Payroll</a></li>
+      <li><a href="#pensions">16. Pensions</a></li>
+      <li><a href="#hrmis">17. Human Resources (HRMIS)</a></li>
+      <li><a href="#assets">18. Assets &amp; Inventory</a></li>
+      <li><a href="#projects">19. Projects &amp; Donor Funds</a></li>
+      <li><a href="#debt">20. Debt Management</a></li>
+      <li><a href="#contracts">21. Contracts</a></li>
+      <li><a href="#cash-planning">22. Cash Planning</a></li>
+      <li><a href="#advances">23. Advances &amp; Imprest</a></li>
+      <li><a href="#audit">24. Audit &amp; Compliance</a></li>
+      <li><a href="#workflow">25. Workflow Engine</a></li>
+      <li><a href="#data-exchange">26. Data Exchange / Import</a></li>
+      <li><a href="#system-admin">27. System Administration</a></li>
+      <li><a href="#year-end">28. Year-End Closing</a></li>
+      <li><a href="#official-docs">29. Official Documents &amp; Vouchers</a></li>
+      <li><a href="#backup-restore">30. Backup &amp; Restore</a></li>
+      <li><a href="#security">31. Security &amp; Access Control</a></li>
+      <li><a href="#consolidation">32. Module Consolidation &amp; Reconciliation</a></li>
+    </ul>
+  </div>
+
+  <!-- ==================== 1. GETTING STARTED ==================== -->
+  <div class="module" id="getting-started">
+    <div class="module-header"><h2>1. Getting Started</h2></div>
+    <div class="module-body">
+      <h3>1.1 Accessing GIFMIS</h3>
+      <p>GIFMIS is a web-based application accessed through a browser. The system uses role-based access control (RBAC) — users only see modules and data relevant to their Business Entity (BE) and assigned roles.</p>
+      <div class="screenshot"><b>Screenshot 1.1:</b> Login page at <code>/accounts/login/</code> showing username/password fields and the Gambia coat of arms.</div>
+
+      <h3>1.2 Login Credentials</h3>
+      <table class="field-table">
+        <tr><th>User</b></th><th>Username</th><th>Password</th><th>Role</th></tr>
+        <tr><td>AGD Administrator</td><td><code>agd</code></td><td><code>admin123</code></td><td>AGD Voucher Approver 1/2, Payment Officer</td></tr>
+        <tr><td>BE 00 (Treasury)</td><td><code>be00</code></td><td><code>admin123</code></td><td>AGD Voucher Approver 2, Payment Officer</td></tr>
+        <tr><td>MDA User (per BE)</td><td><code>{be_code}_u1</code></td><td><code>admin123</code></td><td>MDA Voucher Approver 1 &amp; 2</td></tr>
+      </table>
+      <div class="callout warning"><b>Security:</b> Change default passwords after first login. Never share credentials. All actions are logged in the immutable audit trail.</div>
+
+      <h3>1.3 Dashboard Navigation</h3>
+      <p>The left sidebar provides navigation to all 37 modules. Each module has a dashboard with KPI cards, quick actions, and links to list/detail views. Use the <b>Back</b> buttons (added to all pages) to return to the previous screen or dashboard.</p>
+      <div class="nav-flow">
+        <span class="step">Sidebar Module</span><span class="arrow">▸</span><span class="step">Dashboard</span><span class="arrow">▸</span><span class="step">List View</span><span class="arrow">▸</span><span class="step">Detail / Action</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PORTAL ==================== -->
+  <div class="module" id="portal">
+    <div class="module-header"><h2>2. Portal &amp; Dashboard</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>The portal is the system home page. It provides system-wide search, announcements, and quick access to frequently used functions.</p>
+      <h3>Key Features</h3>
+      <ul>
+        <li><b>Global Search:</b> Search across all modules using the search bar.</li>
+        <li><b>Notifications:</b> View system notifications (bell icon, top header).</li>
+        <li><b>Messages:</b> View internal messages (envelope icon, top header).</li>
+      </ul>
+      <div class="screenshot"><b>Screenshot 2.1:</b> Portal dashboard showing KPI cards, recent activity, and quick-action module grid.</div>
+      <h3>Navigation</h3>
+      <div class="nav-flow"><span class="step">Portal Dashboard</span><span class="arrow">▸</span><span class="step">Select Module from Sidebar</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. ORGANIZATIONS ==================== -->
+  <div class="module" id="organizations">
+    <div class="module-header"><h2>3. Organizations &amp; Tenancy</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage Business Entities (BEs) and organizational hierarchy. GIFMIS is multi-tenant — each BE sees only its own data unless the user is AGD or BE 00 (Central Payment Centre).</p>
+      <h3>BE Structure</h3>
+      <table class="field-table">
+        <tr><th>BE Code</th><th>Entity</th><th>Type</th></tr>
+        <tr><td>00</td><td>Treasury — Central Payment Processing</td><td>Payment Centre</td></tr>
+        <tr><td>03</td><td>Accountant General's Department (AGD)</td><td>Central Agency</td></tr>
+        <tr><td>01–36</td><td>MDAs (Ministries, Departments, Agencies)</td><td>Spending Units</td></tr>
+        <tr><td>50</td><td>National Debt Service</td><td>Special Fund</td></tr>
+      </table>
+      <h3>Key Fields</h3>
+      <table class="field-table">
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td><code>code</code></td><td>Organization internal code</td></tr>
+        <tr><td><code>be_code</code></td><td>Business Entity code (must be unique)</td></tr>
+        <tr><td><code>name</code></td><td>Organization name</td></tr>
+        <tr><td><code>parent</code></td><td>Parent organization (for sub-entities)</td></tr>
+      </table>
+      <div class="callout info"><b>Tenancy Rule:</b> Users can only create/edit records for their own organization. AGD and BE 00 users can view all organizations.</div>
+      <div class="screenshot"><b>Screenshot 3.1:</b> Organization list showing all 40 MDAs with BE codes and names.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. CHART OF ACCOUNTS ==================== -->
+  <div class="module" id="coa">
+    <div class="module-header"><h2>4. Chart of Accounts (CoA)</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Define the government chart of accounts with account codes, types, and accounting dimensions (fund, programme, function, economic classification, etc.).</p>
+      <h3>Account Types</h3>
+      <ul><li>Asset (1xxx)</li><li>Liability (2xxx)</li><li>Equity (3xxx)</li><li>Revenue (4xxx)</li><li>Expense (5xxx)</li></ul>
+      <h3>Revenue Accounts (FY 2027)</h3>
+      <table class="field-table">
+        <tr><th>Code</th><th>Account Name</th></tr>
+        <tr><td>4101</td><td>Income Tax - Personal</td></tr>
+        <tr><td>4102</td><td>Income Tax - Corporate</td></tr>
+        <tr><td>4201</td><td>Customs Duties</td></tr>
+        <tr><td>4203</td><td>Value Added Tax (VAT)</td></tr>
+        <tr><td>4602</td><td>Grants - International</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot 4.1:</b> CoA account list with codes, types, and posting-allowed flags.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. BUDGET PREPARATION ==================== -->
+  <div class="module" id="budget-prep">
+    <div class="module-header"><h2>5. Budget Preparation</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Prepare the annual budget through budget call circulars, ceilings, submissions, negotiations, and appropriation acts.</p>
+      <h3>Budget Cycle</h3>
+      <div class="nav-flow">
+        <span class="step">Budget Cycle</span><span class="arrow">▸</span><span class="step">Call Circular</span><span class="arrow">▸</span><span class="step">MTEF Ceilings</span><span class="arrow">▸</span><span class="step">Budget Submission</span><span class="arrow">▸</span><span class="step">Negotiation</span><span class="arrow">▸</span><span class="step">Cabinet Ceiling</span><span class="arrow">▸</span><span class="step">Appropriation Act</span>
+      </div>
+      <h3>Key Documents</h3>
+      <ul>
+        <li><b>Budget Call Circular:</b> Issued to MDAs with budget guidelines.</li>
+        <li><b>MTEF Ceiling:</b> Medium-term expenditure framework spending limits.</li>
+        <li><b>Budget Submission:</b> MDA's proposed budget with line items.</li>
+        <li><b>Appropriation Act:</b> Legally approved budget by the National Assembly.</li>
+      </ul>
+      <div class="screenshot"><b>Screenshot 5.1:</b> Budget submission form with line items and formset for multiple accounts.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. BUDGET EXECUTION ==================== -->
+  <div class="module" id="budget-exec">
+    <div class="module-header"><h2>6. Budget Execution &amp; Commitment Control</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Control spending against approved budget. Commitments must be checked against available budget before any procurement or payment.</p>
+      <h3>Commitment Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Create Commitment</span><span class="arrow">▸</span><span class="step">Budget Check</span><span class="arrow">▸</span><span class="step">Approve (MDA 1)</span><span class="arrow">▸</span><span class="step">Purchase Requisition</span><span class="arrow">▸</span><span class="step">Purchase Order</span><span class="arrow">▸</span><span class="step">Goods Receipt</span><span class="arrow">▸</span><span class="step">Invoice</span><span class="arrow">▸</span><span class="step">3-Way Match</span><span class="arrow">▸</span><span class="step">Payment Voucher</span>
+      </div>
+      <h3>Budget Control Rules</h3>
+      <ul>
+        <li>Commitments cannot exceed available budget for the account+BE.</li>
+        <li>Budget Control Log records all checks.</li>
+        <li>Virements and supplementary budgets require approval.</li>
+      </ul>
+      <div class="screenshot"><b>Screenshot 6.1:</b> Commitment list showing status, amount, and budget control results.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. PROCUREMENT ==================== -->
+  <div class="module" id="procurement">
+    <div class="module-header"><h2>7. Procurement</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage the procurement cycle from supplier registration to purchase orders and goods receipt.</p>
+      <h3>Procurement Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Supplier Registration</span><span class="arrow">▸</span><span class="step">Purchase Requisition</span><span class="arrow">▸</span><span class="step">Purchase Order</span><span class="arrow">▸</span><span class="step">Goods Receipt</span>
+      </div>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Supplier</td><td>Registered vendors with tax ID, bank details</td></tr>
+        <tr><td>Purchase Requisition</td><td>Internal request to procure goods/services</td></tr>
+        <tr><td>Purchase Order</td><td>Legal order to supplier</td></tr>
+        <tr><td>Goods Receipt</td><td>Confirmation of goods received</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot 7.1:</b> Purchase Order detail with items, supplier, and delivery terms.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. PAYABLES ==================== -->
+  <div class="module" id="payables">
+    <div class="module-header"><h2>8. Accounts Payable — Payment Vouchers</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Process supplier invoices through three-way matching, four-stage approval, and payment execution.</p>
+      <h3>Four-Stage Approval</h3>
+      <table class="field-table">
+        <tr><th>Stage</th><th>Approver</th><th>BE</th></tr>
+        <tr><td>Prepared By</td><td>MDA User (u1)</td><td>MDA BE</td></tr>
+        <tr><td>MDA Approver 1</td><td>MDA User (u2)</td><td>MDA BE</td></tr>
+        <tr><td>MDA Approver 2</td><td>MDA User (u3)</td><td>MDA BE</td></tr>
+        <tr><td>AGD Approver 1</td><td>AGD User</td><td>BE 00</td></tr>
+        <tr><td>AGD Approver 2 / Final</td><td>AGD User / BE 00</td><td>BE 00</td></tr>
+      </table>
+      <h3>Payment Voucher Fields (Printable)</h3>
+      <table class="field-table">
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>Voucher Number</td><td>Unique reference (PV-YYYY-####)</td></tr>
+        <tr><td>Date</td><td>Voucher creation date</td></tr>
+        <tr><td>Originating BE</td><td>BE code and name</td></tr>
+        <tr><td>Prepared By</td><td>Preparer name</td></tr>
+        <tr><td>Payee</td><td>Supplier name</td></tr>
+        <tr><td>Purpose of Payment</td><td>Description of payment</td></tr>
+        <tr><td>Amount Excl. Tax</td><td>Figure</td></tr>
+        <tr><td>Tax / VAT</td><td>Figure</td></tr>
+        <tr><td>Amount Incl. Tax</td><td>Figure</td></tr>
+        <tr><td>Total Deductions</td><td>Withholding tax, retention, other</td></tr>
+        <tr><td>NET AMOUNT</td><td>Figure + Amount in Words</td></tr>
+        <tr><td>Signature Lines</td><td>Prepared By + Approving Officer (name, BE code, BE name, signature, date)</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot 8.1:</b> Payment Voucher PDF with amount in words, four-stage approval trail, and signature blocks.</div>
+      <h3>Printing</h3>
+      <p>Click <b>Print Payment Voucher PDF</b> on the voucher detail page to generate a signed, printable voucher with verification code.</p>
+    </div>
+  </div>
+
+  <!-- ==================== 9. RECEIVABLES ==================== -->
+  <div class="module" id="receivables">
+    <div class="module-header"><h2>9. Accounts Receivable</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage customer invoices, receipts, allocations, credit notes, and bad debt write-offs.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Customer</li><li>Receivable Invoice</li><li>Receivable Receipt</li><li>Receipt Allocation</li><li>AR Credit Note</li><li>Bad Debt Write-Off</li></ul>
+      <div class="screenshot"><b>Screenshot 9.1:</b> Customer statement showing open invoices and payments.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. REVENUE ==================== -->
+  <div class="module" id="revenue">
+    <div class="module-header"><h2>10. Revenue Management</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Assess, collect, deposit, and reconcile government revenue from taxes, duties, fees, and grants.</p>
+      <h3>Revenue Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Revenue Category</span><span class="arrow">▸</span><span class="step">Revenue Source</span><span class="arrow">▸</span><span class="step">Payer</span><span class="arrow">▸</span><span class="step">Assessment</span><span class="arrow">▸</span><span class="step">Collection</span><span class="arrow">▸</span><span class="step">Deposit</span>
+      </div>
+      <div class="screenshot"><b>Screenshot 10.1:</b> Revenue collection form with payer, source, amount, and bank details.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 11. REVENUE ADMIN ==================== -->
+  <div class="module" id="revenue-admin">
+    <div class="module-header"><h2>11. Revenue Administration (Tax)</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Administer taxpayer registration, tax declarations, assessments, payments, refunds, exemptions, and customs entries.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Taxpayer</li><li>Tax Declaration</li><li>Tax Assessment</li><li>Revenue Payment</li><li>Customs Entry</li><li>Non-Tax Revenue Bill</li><li>Revenue Exemption</li></ul>
+      <div class="screenshot"><b>Screenshot 11.1:</b> Taxpayer list with TIN, registration date, and status.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 12. TREASURY ==================== -->
+  <div class="module" id="treasury">
+    <div class="module-header"><h2>12. Treasury &amp; Bank Management</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage government bank accounts (TSA), payment batches, bank reconciliation, cash forecasts, and treasury transfers.</p>
+      <h3>Treasury Accounts</h3>
+      <table class="field-table">
+        <tr><th>Account Code</th><th>Account Name</th><th>Type</th></tr>
+        <tr><td>TSA-001</td><td>Treasury Single Account — Government of The Gambia</td><td>Main TSA</td></tr>
+      </table>
+      <h3>Payment Batch Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Create Batch</span><span class="arrow">▸</span><span class="step">Add Payment Vouchers</span><span class="arrow">▸</span><span class="step">Validate</span><span class="arrow">▸</span><span class="step">Submit</span><span class="arrow">▸</span><span class="step">Approve</span><span class="arrow">▸</span><span class="step">Release to Bank</span>
+      </div>
+      <div class="screenshot"><b>Screenshot 12.1:</b> Payment batch list showing status, total amount, and bank release status.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 13. GENERAL LEDGER ==================== -->
+  <div class="module" id="ledger">
+    <div class="module-header"><h2>13. General Ledger</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Record all accounting transactions as journal entries. Maintain the trial balance, general ledger, and dimensional reporting.</p>
+      <h3>Key Reports</h3>
+      <ul>
+        <li><b>Trial Balance:</b> Debits and credits by account</li>
+        <li><b>General Ledger:</b> All journal lines by account</li>
+        <li><b>Dimensional Ledger:</b> Balances by fund, programme, function, etc.</li>
+        <li><b>Posting Configuration:</b> Default accounts per module</li>
+      </ul>
+      <div class="screenshot"><b>Screenshot 13.1:</b> Trial Balance report with account codes, names, types, debits, credits, and balances.</div>
+      <div class="callout info"><b>Print:</b> All ledger reports have a Print button for clean PDF output.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 14. REPORTING ==================== -->
+  <div class="module" id="reporting">
+    <div class="module-header"><h2>14. Reporting &amp; Consolidation</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Generate financial statements, budget execution reports, and consolidated government accounts across all MDAs.</p>
+      <h3>Available Reports</h3>
+      <table class="field-table">
+        <tr><th>Report</th><th>Description</th><th>Print</th></tr>
+        <tr><td>Trial Balance</td><td>Account-level debits/credits</td><td>✓ Yes</td></tr>
+        <tr><td>Statement of Financial Performance</td><td>Revenue, expense, surplus/deficit</td><td>✓ Yes</td></tr>
+        <tr><td>Statement of Financial Position</td><td>Assets, liabilities, equity</td><td>✓ Yes</td></tr>
+        <tr><td>Budget Execution</td><td>Approved vs actual spending</td><td>✓ Yes</td></tr>
+        <tr><td>Budget vs Actual</td><td>Variance and execution %</td><td>✓ Yes</td></tr>
+        <tr><td>Treasury Cash Position</td><td>Bank account balances</td><td>✓ Yes</td></tr>
+        <tr><td>Revenue Summary</td><td>Assessed vs collected</td><td>✓ Yes</td></tr>
+        <tr><td>Dimensional Ledger</td><td>By fund/programme/function/etc.</td><td>✓ Yes</td></tr>
+        <tr><td>Consolidated Statements</td><td>Government-wide consolidation</td><td>✓ Yes</td></tr>
+      </table>
+      <h3>Consolidation Process</h3>
+      <ol>
+        <li>Detect inter-entity transactions between MDAs.</li>
+        <li>Auto-match reciprocal transactions.</li>
+        <td>Create elimination adjustments.</td>
+        <li>Prepare, review, and approve consolidation.</td>
+        <li>Generate consolidated financial statements.</td>
+      </ol>
+      <div class="screenshot"><b>Screenshot 14.1:</b> Reporting dashboard showing executive snapshot with all KPIs.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 15. PAYROLL ==================== -->
+  <div class="module" id="payroll">
+    <div class="module-header"><h2>15. Payroll</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Process employee payroll: salary grades, allowances, deductions, payroll runs, and payslips.</p>
+      <h3>Payroll Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Salary Grade</span><span class="arrow">▸</span><span class="step">Employee</span><span class="arrow">▸</span><span class="step">Payroll Run</span><span class="arrow">▸</span><span class="step">Validate</span><span class="arrow">▸</span><span class="step">Approve</span><span class="arrow">▸</span><span class="step">Payslip</span>
+      </div>
+      <h3>Payslip (Printable)</h3>
+      <p>Each employee receives a printable payslip showing basic salary, allowances, deductions, and net pay.</p>
+      <div class="screenshot"><b>Screenshot 15.1:</b> Payslip print page with employee details, earnings, deductions, and net amount.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 16. PENSIONS ==================== -->
+  <div class="module" id="pensions">
+    <div class="module-header"><h2>16. Pensions</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage pension schemes, members, contributions, retirement cases, gratuity, survivor benefits, and pension payroll.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Pension Scheme</li><li>Pension Member</li><li>Contribution Record</li><li>Retirement Case</li><li>Gratuity Case</li><li>Survivor Benefit</li><li>Pension Payroll Run</li></ul>
+      <div class="screenshot"><b>Screenshot 16.1:</b> Pension member list with contribution history.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 17. HRMIS ==================== -->
+  <div class="module" id="hrmis">
+    <div class="module-header"><h2>17. Human Resources (HRMIS)</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage personnel: establishment posts, recruitment, leave, attendance, performance, training, and separation.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Grade</li><li>Establishment Post</li><li>Personnel Profile</li><li>Recruitment Request</li><li>Leave Request</li><li>Attendance Record</li><li>Performance Appraisal</li><li>Training Record</li><li>Separation</li></ul>
+      <div class="screenshot"><b>Screenshot 17.1:</b> Personnel profile with employment history and current post.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 18. ASSETS ==================== -->
+  <div class="module" id="assets">
+    <div class="module-header"><h2>18. Assets &amp; Inventory</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage government assets: acquisition, depreciation, transfer, maintenance, disposal, and inventory stock.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Asset Category</li><li>Asset</li><li>Asset Transfer</li><li>Asset Maintenance</li><li>Asset Depreciation</li><li>Store</li><li>Stock Balance</li><li>Stock Movement</li></ul>
+      <div class="screenshot"><b>Screenshot 18.1:</b> Asset register with tags, categories, custodians, and net book value.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 19. PROJECTS ==================== -->
+  <div class="module" id="projects">
+    <div class="module-header"><h2>19. Projects &amp; Donor Funds</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage donor-funded projects: donors, funding agreements, disbursements, milestones, and progress reports.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Donor</li><li>Project</li><li>Funding Agreement</li><li>Project Disbursement</li><li>Project Milestone</li><li>Project Progress Report</li></ul>
+      <div class="screenshot"><b>Screenshot 19.1:</b> Project portfolio showing approved budget, disbursed, and expenditure.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 20. DEBT ==================== -->
+  <div class="module" id="debt">
+    <div class="module-header"><h2>20. Debt Management</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage public debt: creditors, loan agreements, disbursements, debt service schedules, and guarantees.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Creditor</li><li>Loan Agreement</li><li>Debt Disbursement</li><li>Debt Service Schedule</li><li>Debt Service Payment</li><li>Government Guarantee</li></ul>
+      <div class="screenshot"><b>Screenshot 20.1:</b> Debt service schedule showing principal, interest, and outstanding amounts.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 21. CONTRACTS ==================== -->
+  <div class="module" id="contracts">
+    <div class="module-header"><h2>21. Contracts</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage government contracts: creation, performance tracking, variations, and closeout.</p>
+      <div class="screenshot"><b>Screenshot 21.1:</b> Contract list with values, dates, and status.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 22. CASH PLANNING ==================== -->
+  <div class="module" id="cash-planning">
+    <div class="module-header"><h2>22. Cash Planning</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Plan cash flows: cash plans, monthly releases, treasury warrants, TSA allocation decisions, and cash forecasts.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Cash Plan</li><li>Cash Plan Month</li><li>Treasury Cash Forecast</li><li>Cash Warrant</li><li>Monthly Release</li><li>TSA Allocation Decision</li></ul>
+      <div class="screenshot"><b>Screenshot 22.1:</b> Cash plan with monthly flow projections.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 23. ADVANCES ==================== -->
+  <div class="module" id="advances">
+    <div class="module-header"><h2>23. Advances &amp; Imprest</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage staff advances, petty cash funds, advance retirements, and staff claims.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Advance Type</li><li>Staff Advance</li><li>Advance Retirement</li><li>Petty Cash Fund</li><li>Petty Cash Transaction</li><li>Staff Claim</li></ul>
+      <div class="screenshot"><b>Screenshot 23.1:</b> Staff advance form with amount, purpose, and retirement schedule.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 24. AUDIT ==================== -->
+  <div class="module" id="audit">
+    <div class="module-header"><h2>24. Audit &amp; Compliance</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage audit engagements, findings, risk assessments, corrective actions, and anomaly detection.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Risk</li><li>Audit Plan</li><li>Audit Engagement</li><li>Audit Finding</li><li>Corrective Action</li><li>Anomaly Rule</li><li>Anomaly Alert</li></ul>
+      <div class="screenshot"><b>Screenshot 24.1:</b> Audit finding list with risk ratings and management responses.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 25. WORKFLOW ==================== -->
+  <div class="module" id="workflow">
+    <div class="module-header"><h2>25. Workflow Engine</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Define and execute workflows: task assignments, approvals, delegations, and escalations.</p>
+      <h3>Key Entities</h3>
+      <ul><li>Workflow Definition</li><li>Workflow Step</li><li>Delegation</li><li>Escalation Rule</li><li>Approval Request</li></ul>
+      <div class="screenshot"><b>Screenshot 25.1:</b> Workflow task queue showing pending approvals.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 26. DATA EXCHANGE ==================== -->
+  <div class="module" id="data-exchange">
+    <div class="module-header"><h2>26. Data Exchange / Import</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Import and export data between GIFMIS and external systems (e.g., budget data, bank statements).</p>
+      <h3>Key Features</h3>
+      <ul><li>File upload with dry-run option</li><li>Job tracking and status</li><li>Integration endpoints for external systems</li></ul>
+      <div class="screenshot"><b>Screenshot 26.1:</b> Data upload form with file selection and dry-run checkbox.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 27. SYSTEM ADMIN ==================== -->
+  <div class="module" id="system-admin">
+    <div class="module-header"><h2>27. System Administration</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>System-wide configuration: settings, roles, approval matrix, security profiles, API clients, integrations, notifications, and backups.</p>
+      <h3>Key Features</h3>
+      <ul>
+        <li><b>System Settings:</b> Configure application parameters.</li>
+        <li><b>Role Profiles:</b> Define user roles and permissions.</li>
+        <li><b>Approval Matrix:</b> Define who can approve what.</li>
+        <li><b>Security Profiles:</b> MFA, password policies, account lockout.</li>
+        <li><b>API Clients:</b> System-to-system integration credentials.</li>
+        <li><b>Backups:</b> Create and restore system backups.</li>
+      </ul>
+      <div class="screenshot"><b>Screenshot 27.1:</b> System Administration dashboard with settings, security, and backup cards.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 28. YEAR-END ==================== -->
+  <div class="module" id="year-end">
+    <div class="module-header"><h2>28. Year-End Closing</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Close accounting periods and fiscal years. Validate readiness, post opening/closing entries, and certify year-end checklists.</p>
+      <h3>Year-End Process</h3>
+      <ol>
+        <li>Run <code>check_year_end_readiness</code> to validate.</li>
+        <li>Complete Year-End Checklist.</li>
+        <li>Certify checklist (preparer → reviewer → certifier).</li>
+        <li>Close periods and fiscal year.</li>
+        <li>Run <code>consolidate_fy</code> to sync budget actuals and close surplus to equity.</li>
+      </ol>
+      <div class="console">
+        <span class="prompt">$</span> python manage.py check_year_end_readiness --year 2027<br>
+        <span class="prompt">$</span> python manage.py consolidate_fy --year 2027 --user agd
+      </div>
+      <div class="screenshot"><b>Screenshot 28.1:</b> Year-end readiness check output showing all validation results.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 29. OFFICIAL DOCS ==================== -->
+  <div class="module" id="official-docs">
+    <div class="module-header"><h2>29. Official Documents &amp; Vouchers</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Generate official government documents (payment vouchers, purchase orders, revenue receipts, etc.) as PDFs with verification codes.</p>
+      <h3>Document Types</h3>
+      <ul>
+        <li>Payment Voucher (with amount in words, signatures)</li>
+        <li>Purchase Order</li>
+        <li>Revenue Receipt</li>
+        <li>Commitment Certificate</li>
+        <li>Payroll Summary</li>
+        <li>Asset Form</li><li>Advance Form</li>
+        <li>Project Summary</li><li>Debt Schedule</li><li>Audit Finding</li>
+      </ul>
+      <h3>Verification</h3>
+      <p>Each generated document has a unique verification code. Use the <b>Verify</b> page to confirm document authenticity.</p>
+      <div class="screenshot"><b>Screenshot 29.1:</b> Generated Payment Voucher PDF with verification code and QR code.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 30. BACKUP & RESTORE ==================== -->
+  <div class="module" id="backup-restore">
+    <div class="module-header"><h2>30. Backup &amp; Restore</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Create and restore backups of the GIFMIS database and media files. Supports full system backup and per-BE backup.</p>
+      <h3>Backup Types</h3>
+      <table class="field-table">
+        <tr><th>Type</th><th>Scope</th><th>Command</th></tr>
+        <tr><td>Full System</td><td>All MDAs, all data</td><td><code>backup_system --type full --user agd</code></td></tr>
+        <tr><td>Per-BE</td><td>Single Business Entity</td><td><code>backup_system --type be --be-code 01 --user agd</code></td></tr>
+      </table>
+      <h3>Web UI</h3>
+      <p>Navigate to <b>System Administration → Backups</b> to create backups through the browser and restore from existing backup files.</p>
+      <h3>Restore</h3>
+      <div class="console">
+        <span class="prompt">$</span> python manage.py restore_system --backup-file /path/to/backup.tar.gz --user agd --force
+      </div>
+      <div class="callout warning"><b>Warning:</b> Restore overwrites the current database and media files. Always verify the backup checksum before restoring.</div>
+      <div class="screenshot"><b>Screenshot 30.1:</b> Backup &amp; Restore page showing backup records and restore buttons.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 31. SECURITY ==================== -->
+  <div class="module" id="security">
+    <div class="module-header"><h2>31. Security &amp; Access Control</h2></div>
+    <div class="module-body">
+      <h3>Security Features</h3>
+      <ul>
+        <li><b>Multi-Tenancy:</b> Row-level security by organization/BE.</li>
+        <li><b>Four-Stage Approval:</b> Segregation of duties for payments.</li>
+        <li><b>Immutable Audit Log:</b> Hash-chained, tamper-evident transaction log.</li>
+        <li><b>API Key Authentication:</b> Webhook endpoints require X-Client-ID / X-API-Key.</li>
+        <li><b>Document Verification:</b> Verification codes and QR codes on all official documents.</li>
+        <li><b>Role-Based Access:</b> Users only access modules and data for their BE.</li>
+      </ul>
+      <h3>Security Checklist</h3>
+      <ul>
+        <li>Change default passwords after first login</li>
+        <li>Enable MFA for AGD and BE 00 users</li>
+        <li>Set strong SECRET_KEY in production</li>
+        <li>Use HTTPS in production (SECURE_SSL_REDIRECT=True)</li>
+        <li>Review audit logs regularly</li>
+      </ul>
+      <div class="screenshot"><b>Screenshot 31.1:</b> Security profile page showing MFA status, failed login count, and account lock status.</div>
+    </div>
+  </div>
+
+  <!-- ==================== 32. CONSOLIDATION ==================== -->
+  <div class="module" id="consolidation">
+    <div class="module-header"><h2>32. Module Consolidation &amp; Reconciliation</h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Ensure all modules reconcile: Trial Balance = Financial Statements = Budget Execution = Treasury Cash Position.</p>
+      <h3>Consolidation Checks</h3>
+      <table class="field-table">
+        <tr><th>Check</th><th>Expected Result</th><th>Module</th></tr>
+        <tr><td>Trial Balance Debits = Credits</td><td>Balanced (difference = 0)</td><td>Ledger</td></tr>
+        <tr><td>Assets = Liabilities + Equity</td><td>Accounting equation holds</td><td>Ledger + Reporting</td></tr>
+        <tr><td>SFP Revenue = Revenue Collected</td><td>Amounts match</td><td>Reporting + Revenue</td></tr>
+        <tr><td>TSA Cash = Treasury Position</td><td>Balances match</td><td>Treasury + Ledger</td></tr>
+        <tr><td>Budget Actual = Posted Journals</td><td>Actual amounts synced</td><td>Budget + Ledger</td></tr>
+      </table>
+      <h3>Running Consolidation</h3>
+      <div class="console">
+        <span class="prompt">$</span> python manage.py consolidate_fy --year 2027 --user agd<br>
+        <span class="output">Step 1: Syncing budget actuals from posted journals...<br>
+        Synced 735 budget lines.<br>
+        Step 2: Checking TSA opening balance...<br>
+        Posted TSA opening balance: D1,000,000,000.00<br>
+        Step 3: Closing surplus/deficit to retained earnings...<br>
+        Closed surplus/deficit of D2,775,000.00 to retained earnings.<br>
+        Step 4: Post-consolidation verification...<br>
+        A = L + E: True</span>
+      </div>
+      <div class="screenshot"><b>Screenshot 32.1:</b> Consolidation output showing all modules reconciled.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><b>GIFMIS 2.0.0 — Government Integrated Financial Management Information System</b><br>
+    Republic of The Gambia | Ministry of Finance and Economic Affairs<br>
+    © 2026 Government of The Gambia. All rights reserved.</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h1>Government Financial Management Dashboard</h1><p>Integrated foundation plus national budget preparation and management.</p></div>
+<div class="grid">
+<div class="card"><div class="metric">{{org_count}}</div>Government Units</div>
+<div class="card"><div class="metric">{{account_count}}</div>Chart of Accounts</div>
+<div class="card"><div class="metric">{{budget_versions}}</div>Budget Versions</div>
+<div class="card"><div class="metric">D {{approved_budget|floatformat:2}}</div>Approved Budget</div>
+<div class="card"><div class="metric">{{budget_execution|floatformat:1}}%</div>Budget Execution</div>
+<div class="card"><div class="metric">{{pending_approvals}}</div>Pending Approvals</div>
+</div>
+<div class="card"><h2>Recent Journal Entries</h2><table><tr><th>Reference</th><th>Date</th><th>Organization</th><th>Status</th></tr>{% for x in recent_journals %}<tr><td><a href="{% url 'ledger:journal_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.date}}</td><td>{{x.organization}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="4">No journal entries yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

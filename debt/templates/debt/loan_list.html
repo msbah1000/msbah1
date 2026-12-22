@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Public Debt Loan Register</h1><a class="btn gold" href="{% url 'debt:loan_create' %}">New Loan</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Creditor</th><th>Borrower</th><th>Currency</th><th>Principal</th><th>Disbursed</th><th>Outstanding</th><th>Maturity</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'debt:loan_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.creditor}}</td><td>{{x.borrower}}</td><td>{{x.currency}}</td><td>{{x.principal_amount}}</td><td>{{x.disbursed_total}}</td><td>{{x.outstanding_principal}}</td><td>{{x.maturity_date|default:"-"}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="9">No loans.</td></tr>{% endfor %}
+</table></div>{% endblock %}

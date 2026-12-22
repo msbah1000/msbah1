@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Bank Account:</b> {{item.bank_account}}</p><p><b>Date:</b> {{item.batch_date}}</p><p><b>Total:</b> D{{item.total_amount}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'treasury:batch_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit Batch</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'treasury:batch_approve' item.pk %}">{% csrf_token %}<button class="btn">Approve Batch</button></form>{% endif %}
+{% if item.status == "approved" %}<form method="post" action="{% url 'treasury:batch_release' item.pk %}">{% csrf_token %}<button class="btn gold">Release to Bank</button></form>{% endif %}
+</div>
+<div class="card"><h2>Payments</h2><table><tr><th>Voucher</th><th>Payee</th><th>Amount</th><th>Status</th><th>Bank Reference</th><th></th></tr>
+{% for x in item.items.all %}<tr><td>{{x.voucher.reference}}</td><td>{{x.voucher.payee_name}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td><td>{{x.bank_reference|default:"-"}}</td><td>{% if x.status == "released" %}<form method="post" action="{% url 'treasury:payment_complete' x.pk %}">{% csrf_token %}<input name="bank_reference" placeholder="Bank reference" required><button class="btn">Complete</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div>{% endblock %}

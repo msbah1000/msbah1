@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="card" style="max-width:500px;margin:50px auto"><h1>GIFMIS Sign In</h1><form method="post">{% csrf_token %}{{form.as_p}}<button class="btn">Sign In</button></form></div>{% endblock %}

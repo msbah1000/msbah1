@@ -1,0 +1,75 @@
+GIFMIS PHASE 38 — GOVERNMENT API GATEWAY & INTEROPERABILITY
+===========================================================
+
+Purpose
+-------
+Provide a controlled interoperability layer for banks, tax/revenue platforms,
+HRMIS/payroll, procurement, identity, debt, projects/donors and other approved
+Government systems.
+
+Core controls
+-------------
+- External system registry
+- Endpoint registry
+- Secret-manager references (no plaintext API secrets)
+- Inbound/outbound message tracking
+- Correlation IDs
+- Idempotency protection
+- Retry/dead-letter foundation
+- Integration event audit trail
+- External-to-GIFMIS classification mappings
+- Webhook security profile
+- External financial posting blocked by default
+- GIFMIS workflow approval remains authoritative
+
+Install
+-------
+1. Back up:
+   Copy-Item .\\db.sqlite3 .\\db_before_phase38.sqlite3
+
+2. Copy `integration_gateway` into the GIFMIS project root.
+
+3. Add to config/settings.py:
+       "integration_gateway",
+
+4. Add to config/urls.py:
+       path("integrations/", include("integration_gateway.urls")),
+
+   Ensure:
+       from django.urls import include, path
+
+5. Run:
+   python manage.py check
+   python manage.py makemigrations integration_gateway
+   python manage.py migrate --plan
+   python manage.py migrate
+   python manage.py seed_integration_gateway
+   python manage.py test integration_gateway
+   python manage.py test
+
+Dashboard
+---------
+http://127.0.0.1:8000/integrations/
+
+Security warning
+----------------
+The included webhook endpoint is an integration foundation only.
+Before any Internet/public-bank exposure:
+- implement real HMAC signature validation or mTLS
+- use a secrets manager
+- configure API gateway/WAF/rate limiting
+- restrict source networks
+- use TLS certificates
+- configure message replay protection
+- conduct penetration/security testing
+
+Do not put API keys, client secrets, private keys or bank credentials directly in
+Django settings, source code or database text fields.
+
+Financial integrity
+-------------------
+External systems must never bypass GIFMIS:
+Budget Control -> Workflow -> Authorization -> Posting Engine -> General Ledger.
+
+A bank/API acknowledgement is evidence of external settlement, not permission to
+create arbitrary accounting entries.

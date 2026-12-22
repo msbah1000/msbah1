@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Organization:</b> {{item.organization}}</p><p><b>Fiscal Year:</b> {{item.fiscal_year}}</p><p><b>Quarter:</b> Q{{item.quarter}}</p><p><b>Total Required:</b> D{{item.total_required}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'cash_planning:cash_plan_submit' item.pk %}">{% csrf_token %}<button class="btn gold">Submit Cash Plan</button></form>{% endif %}
+{% if item.status == "submitted" %}<form method="post" action="{% url 'cash_planning:cash_plan_approve' item.pk %}">{% csrf_token %}<button class="btn">Approve Cash Plan</button></form>{% endif %}
+</div>
+<div class="card"><h2>Monthly Breakdown</h2><table><tr><th>Month</th><th>Amount</th><th>Notes</th></tr>{% for x in item.months.all %}<tr><td>{{x.month_number}}</td><td>{{x.amount}}</td><td>{{x.notes}}</td></tr>{% empty %}<tr><td colspan="3">No monthly breakdown.</td></tr>{% endfor %}</table></div>{% endblock %}

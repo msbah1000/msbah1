@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}GIFMIS Dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div class="welcome-copy">
+    <h1>Welcome back, {{ request.user.get_full_name|default:request.user.username|default:"Admin User" }} 👋</h1>
+    <p>Here is what's happening across the Government.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-select">▣ &nbsp; Fiscal Year: {{ active_fiscal_year|default:"No active fiscal year" }} &nbsp;⌄</div>
+    <div class="toolbar-action">⚡ &nbsp; Quick Actions &nbsp;⌄</div>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card blue">
+    <div class="kpi-title">Total Budget (D)</div>
+    <div class="kpi-value">{{ total_budget|default:"0.00" }}</div>
+    <div class="kpi-sub">Approved Budget</div>
+    <div class="kpi-circle">▰</div>
+    <div class="progress"><span style="width:58%"></span></div>
+  </div>
+
+  <div class="kpi-card green">
+    <div class="kpi-title">Total Commitments (D)</div>
+    <div class="kpi-value">{{ total_commitments|default:"0.00" }}</div>
+    <div class="kpi-sub">{{ commitment_percent|default:"0.00" }}% of Budget</div>
+    <div class="kpi-circle">▤</div>
+    <div class="progress"><span style="width:34%"></span></div>
+  </div>
+
+  <div class="kpi-card orange">
+    <div class="kpi-title">Total Payments (D)</div>
+    <div class="kpi-value">{{ total_payments|default:"0.00" }}</div>
+    <div class="kpi-sub">{{ payment_percent|default:"0.00" }}% of Budget</div>
+    <div class="kpi-circle">▣</div>
+    <div class="progress"><span style="width:26%"></span></div>
+  </div>
+
+  <div class="kpi-card purple">
+    <div class="kpi-title">Cash Balance (D)</div>
+    <div class="kpi-value">{{ cash_balance|default:"0.00" }}</div>
+    <div class="kpi-sub">All Treasury Accounts</div>
+    <div class="kpi-circle">🏦</div>
+    <div class="progress"><span style="width:44%"></span></div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div>
+    <div class="panel">
+      <div class="panel-head"><h3>Core Modules</h3><a href="#">View all modules →</a></div>
+      <div class="module-grid">
+        <a class="module-card" href="{% url 'budget_preparation:dashboard' %}">
+          <div class="module-ico m-blue">▥</div><div><strong>Budget &amp; Planning</strong><small>Budget Preparation<br>Approvals, Control</small></div>
+        </a>
+        <a class="module-card" href="{% url 'commitments:dashboard' %}">
+          <div class="module-ico m-green">⬟</div><div><strong>Commitment Control</strong><small>Commitments, Obligations<br>Control &amp; Monitoring</small></div>
+        </a>
+        <a class="module-card" href="{% url 'procurement:dashboard' %}">
+          <div class="module-ico m-orange">🛒</div><div><strong>Procurement</strong><small>Requisitions, Tenders<br>Contracts, Suppliers</small></div>
+        </a>
+        <a class="module-card" href="{% url 'ledger:dashboard' %}">
+          <div class="module-ico m-navy">▥</div><div><strong>General Ledger</strong><small>Journals, Posting<br>Ledger & Trial Balance</small></div>
+        </a>
+        <a class="module-card" href="{% url 'payables:dashboard' %}">
+          <div class="module-ico m-purple">▤</div><div><strong>Accounts Payable</strong><small>Invoices, Payment Vouchers<br>Suppliers, Deductions</small></div>
+        </a>
+
+        <a class="module-card" href="{% url 'receivables:dashboard' %}">
+          <div class="module-ico m-purple">▤</div><div><strong>Accounts Receivable</strong><small>Debtors, Invoices<br>Receipts & Ageing</small></div>
+        </a>
+        <a class="module-card" href="{% url 'treasury:dashboard' %}">
+          <div class="module-ico m-teal">🏦</div><div><strong>Treasury</strong><small>Cash Management<br>Banking, Payments</small></div>
+        </a>
+        <a class="module-card" href="{% url 'revenue_admin:dashboard' %}">
+          <div class="module-ico m-lime">▥</div><div><strong>Revenue</strong><small>Revenue Assessment<br>Billing, Collections</small></div>
+        </a>
+        <a class="module-card" href="{% url 'payroll:dashboard' %}">
+          <div class="module-ico m-sky">♟</div><div><strong>Payroll</strong><small>Salaries, Allowances<br>Deductions, Payslips</small></div>
+        </a>
+        <a class="module-card" href="{% url 'pensions:dashboard' %}">
+          <div class="module-ico m-red">♟</div><div><strong>Pensions</strong><small>Pension Management<br>Benefits &amp; Payroll</small></div>
+        </a>
+
+        <a class="module-card" href="{% url 'assets:dashboard' %}">
+          <div class="module-ico m-brown">▦</div><div><strong>Assets</strong><small>Asset Register<br>Depreciation, Disposal</small></div>
+        </a>
+        <a class="module-card" href="{% url 'projects:dashboard' %}">
+          <div class="module-ico m-cyan">▧</div><div><strong>Projects</strong><small>Project Management<br>Monitoring, Evaluation</small></div>
+        </a>
+        <a class="module-card" href="{% url 'contracts:dashboard' %}">
+          <div class="module-ico m-amber">🤝</div><div><strong>Contracts</strong><small>Contract Management<br>Performance, Claims</small></div>
+        </a>
+        <a class="module-card" href="{% url 'debt:dashboard' %}">
+          <div class="module-ico m-navy">▥</div><div><strong>Debt Management</strong><small>Loans, Debt Service<br>Repayment, Schedules</small></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>Quick Links</h3></div>
+        <div class="quick-icons">
+          <a class="quick-link" href="{% url 'payables:voucher_list' %}"><div class="quick-box">▤</div>Payment<br>Voucher</a>
+          <a class="quick-link" href="{% url 'payables:invoice_list' %}"><div class="quick-box" style="color:#159347;background:#e9f8ef;">▤</div>Supplier<br>Invoice</a>
+          <a class="quick-link" href="{% url 'commitments:list' %}"><div class="quick-box" style="color:#f27400;background:#fff0e4;">▤</div>Commitment<br>Entry</a>
+          <a class="quick-link" href="{% url 'cash_planning:cash_plan_list' %}"><div class="quick-box">▱</div>Cash<br>Plan</a>
+          <a class="quick-link" href="{% url 'budget_preparation:virement_list' %}"><div class="quick-box" style="color:#7d2cab;background:#f4e9fb;">↔</div>Budget<br>Virement</a>
+          <a class="quick-link" href="{% url 'reporting:dashboard' %}"><div class="quick-box" style="color:#178d40;background:#eaf8ee;">▤</div>Reports</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Recent Documents</h3><a href="{% url 'official_docs:document_list' %}">View all</a></div>
+        <ul class="recent-list">
+          {% for doc in recent_documents %}
+            <li><span>▧</span><span>{{ doc.reference }}</span><span style="color:#66758b;">{{ doc.title }}</span><span class="doc-time">{{ doc.generated_at|timesince }} ago</span></li>
+          {% empty %}
+            <li><span>▧</span><span>No recent official documents.</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>About GIFMIS</h3></div>
+        <div class="about-box">
+          <img src="{% static 'branding/gambia_coat_of_arms.svg' %}" onerror="this.style.display='none'" alt="Gambia Coat of Arms">
+          <div class="about-copy">
+            <p>GIFMIS is the integrated platform for managing Government finances efficiently, transparently and accountably.</p>
+            <div class="motto"><span>Progress</span> | <span>Peace</span> | <span>Prosperity</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="panel">
+      <div class="panel-head"><h3>System Alerts</h3><a href="{% url 'system_admin:notifications' %}">View all</a></div>
+      <ul class="alerts-list">
+        <li><div class="alert-dot a-red">!</div><div><strong>{{ pending_vouchers|default:"0" }} Payment Vouchers awaiting approval</strong><small>2 minutes ago</small></div></li>
+        <li><div class="alert-dot a-orange">!</div><div><strong>{{ expiring_contracts|default:"0" }} Contracts expiring within 30 days</strong><small>1 hour ago</small></div></li>
+        <li><div class="alert-dot a-blue">i</div><div><strong>Budget Utilization for selected ministry is {{ budget_utilization|default:"0" }}%</strong><small>2 hours ago</small></div></li>
+        <li><div class="alert-dot a-green">✓</div><div><strong>Cash Plan for current month is ready</strong><small>Yesterday, 4:30 PM</small></div></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Calendar &amp; Deadlines</h3><a href="#">View all</a></div>
+      <ul class="deadline-list">
+        <li><div class="date-box d-red"><span>30</span><small>JUN</small></div><div class="deadline-copy"><strong>Monthly Budget Performance Report</strong><small>Due in 5 days</small></div></li>
+        <li><div class="date-box d-blue"><span>05</span><small>JUL</small></div><div class="deadline-copy"><strong>Bank Reconciliation</strong><small>Due in 10 days</small></div></li>
+        <li><div class="date-box d-green"><span>10</span><small>JUL</small></div><div class="deadline-copy"><strong>VAT Remittance</strong><small>Due in 15 days</small></div></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

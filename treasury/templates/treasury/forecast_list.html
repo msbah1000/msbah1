@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Treasury Cash Forecasts</h1><a class="btn gold" href="{% url 'treasury:forecast_create' %}">New Forecast</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Fiscal Year</th><th>Date</th><th>Scope</th><th>Opening</th><th>Inflows</th><th>Outflows</th><th>Projected Closing</th><th>Buffer</th><th>Surplus/(Deficit)</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.fiscal_year}}</td><td>{{x.forecast_date}}</td><td>{{x.organization|default:"Government Consolidated"}}</td><td>{{x.opening_cash}}</td><td>{{x.expected_inflows}}</td><td>{{x.expected_outflows}}</td><td>{{x.projected_closing_cash}}</td><td>{{x.minimum_cash_buffer}}</td><td>{{x.projected_surplus_deficit}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="11">No forecasts.</td></tr>{% endfor %}
+</table></div>{% endblock %}

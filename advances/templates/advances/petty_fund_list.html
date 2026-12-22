@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Petty Cash Funds</h1><a class="btn gold" href="{% url 'advances:petty_fund_create' %}">New Fund</a><a class="btn" href="{% url 'advances:petty_txn_list' %}">Transactions</a></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Organization</th><th>Custodian</th><th>Authorized Float</th><th>Current Balance</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.code}}</td><td>{{x.name}}</td><td>{{x.organization}}</td><td>{{x.custodian_name}}</td><td>{{x.authorized_float}}</td><td>{{x.current_balance}}</td><td>{{x.active|yesno:"Active,Inactive"}}</td></tr>{% empty %}<tr><td colspan="7">No petty cash funds.</td></tr>{% endfor %}</table></div>{% endblock %}

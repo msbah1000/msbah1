@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Procurement & Supplier Management</h1>
+<a class="btn gold" href="{% url 'procurement:requisition_create' %}">New Requisition</a>
+<a class="btn" href="{% url 'procurement:requisition_list' %}">Requisitions</a>
+<a class="btn" href="{% url 'procurement:po_list' %}">Purchase Orders</a>
+<a class="btn gray" href="{% url 'procurement:supplier_list' %}">Suppliers</a></div>
+<div class="grid"><div class="card"><div class="metric">{{suppliers}}</div>Active Suppliers</div><div class="card"><div class="metric">{{requisitions}}</div>Requisitions</div><div class="card"><div class="metric">{{pending}}</div>Awaiting Approval</div><div class="card"><div class="metric">{{pos}}</div>Purchase Orders</div><div class="card"><div class="metric">{{receipts}}</div>Goods Receipts</div></div>
+<div class="card"><h2>Recent Requisitions</h2><table><tr><th>Reference</th><th>Organization</th><th>Purpose</th><th>Total</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'procurement:requisition_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.organization}}</td><td>{{x.purpose}}</td><td>{{x.total_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="5">No requisitions.</td></tr>{% endfor %}</table></div>{% endblock %}

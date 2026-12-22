@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Guarantees</h1><a class="btn gold" href="{% url 'debt:guarantee_create' %}">New Guarantee</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Guaranteed Entity</th><th>Creditor</th><th>Beneficiary</th><th>Currency</th><th>Amount</th><th>Expiry</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.guaranteed_entity}}</td><td>{{x.creditor}}</td><td>{{x.beneficiary}}</td><td>{{x.currency}}</td><td>{{x.guaranteed_amount}}</td><td>{{x.expiry_date|default:"-"}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="8">No guarantees.</td></tr>{% endfor %}</table></div>{% endblock %}

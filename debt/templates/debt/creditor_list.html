@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Creditor Register</h1><a class="btn gold" href="{% url 'debt:creditor_create' %}">New Creditor</a></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Type</th><th>Country</th><th>Status</th></tr>{% for x in items %}<tr><td>{{x.code}}</td><td>{{x.name}}</td><td>{{x.get_creditor_type_display}}</td><td>{{x.country}}</td><td>{{x.active|yesno:"Active,Inactive"}}</td></tr>{% empty %}<tr><td colspan="5">No creditors.</td></tr>{% endfor %}</table></div>{% endblock %}

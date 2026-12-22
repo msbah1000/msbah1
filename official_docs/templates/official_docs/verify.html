@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Verify Official GIFMIS Document</h1><form method="get"><label>Verification Code</label><input name="code" value="{{code}}" placeholder="Enter verification code"><button class="btn gold">Verify</button></form></div>
+{% if code %}
+<div class="card">
+{% if item %}
+<h2 class="kpi-good">VALID DOCUMENT</h2><p><b>Reference:</b> {{item.reference}}</p><p><b>Title:</b> {{item.title}}</p><p><b>Transaction:</b> {{item.transaction_reference}}</p><p><b>Generated:</b> {{item.generated_at}}</p><p><b>Checksum:</b> {{item.checksum_sha256}}</p>
+{% else %}
+<h2 class="kpi-bad">DOCUMENT NOT VALID</h2><p>No active generated document matches this verification code.</p>
+{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h1>Budget Management Dashboard</h1><p>Budget preparation, ceilings, submissions, appropriations, releases, virements and supplementary budgets.</p></div>
+<div class="grid">
+<div class="card"><div class="metric">{{version_count}}</div>Budget Versions</div>
+<div class="card"><div class="metric">{{ceiling_count}}</div>Active Ceilings</div>
+<div class="card"><div class="metric">{{submission_count}}</div>Submissions</div>
+<div class="card"><div class="metric">D {{approved_budget|floatformat:2}}</div>Approved Budget</div>
+<div class="card"><div class="metric">D {{revised_budget|floatformat:2}}</div>Revised Budget</div>
+<div class="card"><div class="metric">D {{available|floatformat:2}}</div>Available Budget</div>
+</div>
+<div class="card">
+<a class="btn" href="{% url 'budget:version_list' %}">Budget Versions</a>
+<a class="btn" href="{% url 'budget:ceiling_list' %}">Ceilings</a>
+<a class="btn" href="{% url 'budget:submission_list' %}">Submissions</a>
+<a class="btn" href="{% url 'budget:appropriation_list' %}">Appropriations</a>
+<a class="btn" href="{% url 'budget:release_list' %}">Releases</a>
+<a class="btn" href="{% url 'budget:virement_list' %}">Virements</a>
+<a class="btn" href="{% url 'budget:supplementary_list' %}">Supplementary</a>
+</div>
+<div class="card"><h2>Recent Budget Submissions</h2><table><tr><th>Reference</th><th>Organization</th><th>Version</th><th>Proposed</th><th>Status</th></tr>
+{% for x in recent_submissions %}<tr><td>{{x.reference}}</td><td>{{x.organization}}</td><td>{{x.version}}</td><td>D {{x.total_proposed|floatformat:2}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="5">No submissions yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

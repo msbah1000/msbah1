@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Payroll Run:</b> {{item.payroll_run}}</p><p><b>Treasury Account:</b> {{item.treasury_bank_account}}</p><p><b>Total:</b> D{{item.total_amount}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "generated" %}<form method="post" action="{% url 'payroll:batch_release' item.pk %}">{% csrf_token %}<label>Bank File / Release Reference</label><input name="bank_file_reference"><br><br><button class="btn gold">Release Payroll Batch</button></form>{% endif %}
+</div>
+<div class="card"><table><tr><th>Employee</th><th>Bank</th><th>Account</th><th>Amount</th><th>Status</th></tr>{% for x in item.items.all %}<tr><td>{{x.employee_name}}</td><td>{{x.bank_name}}</td><td>{{x.bank_account_number}}</td><td>{{x.amount}}</td><td>{{x.get_payment_status_display}}</td></tr>{% endfor %}</table></div>{% endblock %}

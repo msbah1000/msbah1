@@ -1,0 +1,56 @@
+GIFMIS PHASE 35 — INTERNAL CONTROLS, AUDIT, RISK & COMPLIANCE
+=============================================================
+
+1. BACK UP
+----------
+Copy-Item .\db.sqlite3 .\db_before_phase35.sqlite3
+
+2. EXTRACT
+----------
+Copy the `internal_controls` folder into:
+C:\Users\xdr\Documents\projects\gifmis2\
+
+3. REGISTER APP
+---------------
+Add to config/settings.py -> INSTALLED_APPS:
+    "internal_controls",
+
+4. CREATE DATABASE MIGRATION
+----------------------------
+python manage.py check
+python manage.py makemigrations internal_controls
+python manage.py migrate --plan
+python manage.py migrate
+
+5. SEED CONTROL RULES
+---------------------
+python manage.py seed_internal_controls
+
+6. VERIFY
+---------
+python manage.py showmigrations internal_controls
+python manage.py test internal_controls
+python manage.py check
+python manage.py test
+
+PHASE 35 CORE FEATURES
+----------------------
+- Configurable internal control rules
+- Segregation-of-duties rules
+- Control exception register
+- Government risk register
+- Compliance requirements and assessments
+- Internal audit plans
+- Audit engagements
+- Audit findings
+- Management responses
+- Corrective action tracking
+- Audit/control evidence attachments
+- Risk ratings from Low to Critical
+
+IMPORTANT
+---------
+The app provides the control framework. The next integration step is to call
+`internal_controls.services.enforce_sod()` and control-exception services from
+Payables, Treasury, General Ledger, Year-End, Procurement, Payroll and other
+transaction services so controls are enforced automatically during live workflows.

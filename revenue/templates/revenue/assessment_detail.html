@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Payer:</b> {{item.payer}}</p><p><b>Revenue Source:</b> {{item.revenue_source}}</p><p><b>Description:</b> {{item.description}}</p><p><b>Amount Due:</b> D{{item.amount_due}}</p><p><b>Paid:</b> D{{item.amount_paid}}</p><p><b>Outstanding:</b> D{{item.outstanding_amount}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'revenue:assessment_issue' item.pk %}">{% csrf_token %}<button class="btn gold">Issue Assessment</button></form>{% endif %}
+</div>{% endblock %}

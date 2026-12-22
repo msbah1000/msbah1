@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Budget Execution & Commitment Control</h1>
+<p>Approved commitments reserve budget before procurement, contracting or expenditure proceeds.</p>
+<a class="btn gold" href="{% url 'commitments:create' %}">New Commitment</a>
+<a class="btn" href="{% url 'commitments:list' %}">Commitment Register</a>
+<a class="btn gray" href="{% url 'commitments:control_log' %}">Budget Control Log</a></div>
+<div class="grid"><div class="card"><div class="metric">{{total}}</div>Total</div><div class="card"><div class="metric">{{draft}}</div>Draft</div><div class="card"><div class="metric">{{submitted}}</div>Submitted</div><div class="card"><div class="metric">{{approved}}</div>Approved</div><div class="card"><div class="metric">{{partially_liquidated}}</div>Partial</div></div>
+<div class="card"><h2>Recent Commitments</h2><table><tr><th>Reference</th><th>Organization</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'commitments:detail' x.pk %}">{{x.reference}}</a></td><td>{{x.organization}}</td><td>{{x.description}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="5">No commitments yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

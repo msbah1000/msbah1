@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Notifications</h1></div>
+<div class="card"><table><tr><th>Date</th><th>Type</th><th>Title</th><th>Message</th><th>Reference</th><th>Status</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.created_at}}</td><td>{{x.get_notification_type_display}}</td><td>{{x.title}}</td><td>{{x.message}}</td><td>{{x.transaction_reference|default:"-"}}</td><td>{{x.read|yesno:"Read,Unread"}}</td><td>{% if not x.read %}<form method="post" action="{% url 'system_admin:notification_read' x.pk %}">{% csrf_token %}<button class="btn">Mark Read</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No notifications.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Chart of Accounts</h1>
+<p>National accounting classification, coding-block control and statutory reporting mappings.</p>
+<a class="btn gold" href="{% url 'coa:list' %}">Accounts</a>
+<a class="btn" href="{% url 'coa:dimension_list' %}">Classifications</a>
+<a class="btn" href="{% url 'coa:coding_block_list' %}">Coding Blocks</a>
+<a class="btn gray" href="{% url 'coa:crosswalk_list' %}">Crosswalks</a>
+</div>
+<div class="grid">
+<div class="card"><div class="metric">{{accounts}}</div><div class="metric-label">Active Accounts</div></div>
+<div class="card"><div class="metric">{{posting_accounts}}</div><div class="metric-label">Posting Accounts</div></div>
+<div class="card"><div class="metric">{{control_accounts}}</div><div class="metric-label">Control Accounts</div></div>
+<div class="card"><div class="metric">{{dimensions}}</div><div class="metric-label">Classification Values</div></div>
+<div class="card"><div class="metric">{{versions}}</div><div class="metric-label">CoA Versions</div></div>
+<div class="card"><div class="metric">{{templates}}</div><div class="metric-label">Coding Templates</div></div>
+</div>
+<div class="card"><h2>National Coding Structure</h2>
+<pre>BE / Fund / Programme / Project / Function / Economic / Funding Source / Location / Cost Centre / Natural Account</pre>
+</div>
+{% endblock %}

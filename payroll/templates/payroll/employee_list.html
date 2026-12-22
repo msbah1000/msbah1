@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Employee Master</h1><a class="btn gold" href="{% url 'payroll:employee_create' %}">New Employee</a></div>
+<div class="card"><table><tr><th>Employee No.</th><th>Name</th><th>Organization</th><th>Post</th><th>Grade</th><th>Bank Account</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.employee_number}}</td><td>{{x.full_name}}</td><td>{{x.organization}}</td><td>{{x.post}}</td><td>{{x.grade}}</td><td>{{x.bank_account_number}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No employees.</td></tr>{% endfor %}
+</table></div>{% endblock %}

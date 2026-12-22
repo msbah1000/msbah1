@@ -1,0 +1,2 @@
+"""Module: projects package.
+"""

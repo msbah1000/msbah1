@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Official Document Register</h1></div>
+<div class="card"><table><tr><th>Reference</th><th>Type</th><th>Transaction</th><th>Verification Code</th><th>Generated</th><th>Status</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.template.name}}</td><td>{{x.transaction_reference}}</td><td>{{x.verification_code}}</td><td>{{x.generated_at}}</td><td>{{x.get_status_display}}</td><td><a class="btn" href="{% url 'official_docs:document_detail' x.pk %}">Open</a></td></tr>{% empty %}<tr><td colspan="7">No documents.</td></tr>{% endfor %}</table></div>{% endblock %}

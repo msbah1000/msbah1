@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Global Search{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Global Search</h1>
+  {% if query %}<p class="subtle">Results for “{{query}}”</p>{% else %}<p class="subtle">Search across major GIFMIS transaction registers.</p>{% endif %}
+</div>
+<div class="card">
+<table>
+<tr><th>Module</th><th>Reference / Record</th><th>Details</th><th></th></tr>
+{% for x in results %}
+<tr>
+  <td>{{x.module}}</td>
+  <td>{{x.title}}</td>
+  <td>{{x.subtitle}}</td>
+  <td>
+    {% if x.pk %}
+      <a class="btn" href="{% url x.url_name x.pk %}">Open</a>
+    {% else %}
+      <a class="btn gray" href="{% url x.url_name %}">Open Register</a>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No matching records.</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

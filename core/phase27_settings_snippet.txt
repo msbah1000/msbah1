@@ -1,0 +1,7 @@
+Add these only if they are not already present.
+
+MIDDLEWARE:
+    "core.middleware.TenantContextMiddleware",
+
+TEMPLATES -> OPTIONS -> context_processors:
+    "core.context_processors.tenant_context",

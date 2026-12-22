@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item}}</h1><p><b>Type:</b> {{item.get_version_type_display}} &nbsp; <b>Status:</b> {{item.get_status_display}}</p>{% if item.status != 'locked' %}<a class="btn" href="{% url 'budget:line_create' item.pk %}">Add Budget Line</a>{% endif %}</div>
+<div class="card"><table><tr><th>Organization</th><th>Programme</th><th>Account</th><th>Proposed</th><th>Approved</th><th>Revised</th><th>Committed</th><th>Actual</th><th>Available</th></tr>
+{% for x in lines %}<tr><td>{{x.organization.code}}</td><td>{{x.programme|default:"-"}}</td><td>{{x.account}}</td><td>{{x.proposed_amount}}</td><td>{{x.approved_amount}}</td><td>{{x.revised_budget}}</td><td>{{x.committed_amount}}</td><td>{{x.actual_amount}}</td><td>{{x.available_budget}}</td></tr>{% empty %}<tr><td colspan="9">No budget lines.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'purchase_order' item.pk %}">{% csrf_token %}<button class="btn gold">Generate Official PO PDF</button></form>
+<div class="card"><h1>{{item.reference}}</h1><p><b>Supplier:</b> {{item.supplier}}</p><p><b>Organization:</b> {{item.organization}}</p><p><b>Commitment:</b> {{item.commitment}}</p><p><b>Total:</b> D{{item.total_amount}}</p><p><b>Status:</b> {{item.get_status_display}}</p><a class="btn gold" href="{% url 'procurement:receipt_create' item.pk %}">Receive Goods / Services</a></div>
+<div class="card"><table><tr><th>Description</th><th>Ordered</th><th>Received</th><th>Outstanding</th><th>Unit Price</th></tr>{% for x in item.items.all %}<tr><td>{{x.description}}</td><td>{{x.quantity}}</td><td>{{x.received_quantity}}</td><td>{{x.outstanding_quantity}}</td><td>{{x.unit_price}}</td></tr>{% endfor %}</table></div>{% endblock %}

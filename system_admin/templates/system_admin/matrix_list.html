@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Maker-Checker Approval Matrix</h1><a class="btn gold" href="{% url 'system_admin:matrix_create' %}">New Matrix Rule</a></div>
+<div class="card"><table><tr><th>Module</th><th>Transaction</th><th>Organization</th><th>Min</th><th>Max</th><th>Maker</th><th>Checker</th><th>Approver</th><th>2nd Approver</th></tr>
+{% for x in items %}<tr><td>{{x.module}}</td><td>{{x.transaction_type}}</td><td>{{x.organization|default:"All"}}</td><td>{{x.min_amount}}</td><td>{{x.max_amount|default:"No limit"}}</td><td>{{x.maker_role}}</td><td>{{x.checker_role}}</td><td>{{x.approver_role}}</td><td>{{x.requires_second_approver|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="9">No approval matrix rules.</td></tr>{% endfor %}</table></div>{% endblock %}

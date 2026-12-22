@@ -1,0 +1,120 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Payslip - {{employee.employee_number}}</title>
+  <style>
+    body{font-family:Arial, Helvetica, sans-serif; margin:18px; color:#111; font-size:12px;}
+    .sheet{max-width:920px; margin:0 auto;}
+    .topline{text-align:center; font-weight:bold; margin-bottom:8px;}
+    .title{text-align:center; font-weight:bold; font-size:20px; margin:4px 0 10px;}
+    table{width:100%; border-collapse:collapse;}
+    td,th{padding:3px 4px; vertical-align:top;}
+    .meta td{border:none; padding:2px 4px;}
+    .grid{border:1px solid #777;}
+    .grid th,.grid td{border:1px solid #777;}
+    .right{text-align:right;}
+    .bold{font-weight:bold;}
+    .section{font-weight:bold; margin:10px 0 4px;}
+    .noborder td{border:none;}
+    .muted{color:#555;}
+    .printbar{margin:10px 0;}
+    @media print{.printbar{display:none;} body{margin:0;}}
+  </style>
+</head>
+<body>
+<div class="sheet">
+  <div class="printbar">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <a href="{% url 'payroll:payslip_lookup' %}?employee_id={{employee.employee_number}}&month={{run.period.start_date|date:'n'}}&year={{run.period.fiscal_year.name}}">Back to lookup</a>
+  </div>
+
+  <div class="topline">{{ run.period.start_date|date:"n, Y" }} - {{employee.organization.code}}-{{employee.organization.name}} - GMD</div>
+  <div class="title">REPUBLIC OF THE GAMBIA</div>
+
+  <table class="meta">
+    <tr>
+      <td><b>Emp ID:</b> {{employee.id}}</td>
+      <td><b>Name:</b> {{employee.full_name|default:employee}}</td>
+      <td><b>Organization:</b> {{employee.organization.code}}-{{employee.organization.name}}</td>
+    </tr>
+    <tr>
+      <td><b>Employee No:</b> {{employee.employee_number}}</td>
+      <td><b>Job/Grade:</b> {{employee.grade|default:""}}</td>
+      <td><b>Cost Center:</b> {% if employee.post %}{{employee.post}}{% else %}{{employee.organization}}{% endif %}</td>
+    </tr>
+  </table>
+
+  <table class="grid" style="margin-top:8px;">
+    <tr>
+      <th style="width:50%">Earning</th>
+      <th style="width:50%">Deduction</th>
+    </tr>
+    <tr>
+      <td style="padding:0">
+        <table style="width:100%; border-collapse:collapse;">
+          <tr><th style="border:1px solid #777">Pay Code</th><th style="border:1px solid #777" class="right">Amount</th></tr>
+          <tr><td style="border:1px solid #777">Basic Salary</td><td style="border:1px solid #777" class="right">{{entry.basic_salary|floatformat:2}}</td></tr>
+          {% for a in allowance_rows %}
+          <tr><td style="border:1px solid #777">{{a.code}} - {{a.name}}</td><td style="border:1px solid #777" class="right">{{a.amount|floatformat:2}}</td></tr>
+          {% endfor %}
+          <tr class="bold"><td style="border:1px solid #777">Total Earning</td><td style="border:1px solid #777" class="right">{{entry.gross_pay|floatformat:2}}</td></tr>
+        </table>
+      </td>
+      <td style="padding:0">
+        <table style="width:100%; border-collapse:collapse;">
+          <tr><th style="border:1px solid #777">Pay Code</th><th style="border:1px solid #777" class="right">Amount</th></tr>
+          {% for d in deduction_rows %}
+          <tr><td style="border:1px solid #777">{{d.code}} - {{d.name}}</td><td style="border:1px solid #777" class="right">{{d.amount|floatformat:2}}</td></tr>
+          {% endfor %}
+          <tr class="bold"><td style="border:1px solid #777">Total Deduction</td><td style="border:1px solid #777" class="right">{{entry.deductions_total|floatformat:2}}</td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <table style="margin-top:8px;">
+    <tr>
+      <td style="width:50%"><b>Vacation balance Till:</b> <span class="muted">Not available</span></td>
+      <td style="width:50%"><b>Net Payroll:</b> {{entry.net_pay|floatformat:2}} &nbsp;&nbsp; <b>Cash:</b> </td>
+    </tr>
+    <tr>
+      <td><b>End Of Month:</b> <span class="muted">-</span></td>
+      <td><b>Bank Transfer:</b> {{entry.net_pay|floatformat:2}}</td>
+    </tr>
+    <tr>
+      <td><b>End Of Year:</b> <span class="muted">-</span></td>
+      <td><b>Net Cash:</b> 0.00</td>
+    </tr>
+  </table>
+
+  <div class="section">Loan Balance</div>
+  <table class="grid">
+    <tr><th>Pay Code</th><th class="right">Amount</th><th class="right">Balance After</th></tr>
+    {% for d in deduction_rows %}{% if d.balance %}
+    <tr><td>{{d.code}} - {{d.name}}</td><td class="right">{{d.amount|floatformat:2}}</td><td class="right">{{d.balance}}</td></tr>
+    {% endif %}{% endfor %}
+    {% if not deduction_rows %}<tr><td colspan="3" class="muted">No loan balance records linked.</td></tr>{% endif %}
+  </table>
+
+  <div class="section">Payments</div>
+  <table class="grid">
+    <tr><th>Payment Type</th><th class="right">Amount</th><th>Payment Currency</th><th class="right">Local Amount</th><th>Bank Account No</th><th>Bank</th></tr>
+    <tr>
+      <td>Bank</td>
+      <td class="right">{{entry.net_pay|floatformat:2}}</td>
+      <td>GMD</td>
+      <td class="right">{{entry.net_pay|floatformat:2}}</td>
+      <td>{{entry.bank_account_number}}</td>
+      <td>{{employee.bank_name|default:""}}</td>
+    </tr>
+  </table>
+
+  <div style="margin-top:18px; display:flex; justify-content:space-between;">
+    <div>1 &nbsp;&nbsp; Signature ____________________________</div>
+    <div class="muted">Generated from GIFMIS</div>
+  </div>
+</div>
+</body>
+</html>

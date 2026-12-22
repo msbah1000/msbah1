@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card hero">
+  <div>
+    <h1>Data Upload & Download Centre</h1>
+    <p class="subtle">Bulk upload official GIFMIS templates and export current register data to Excel.</p>
+  </div>
+</div>
+
+<div class="grid">
+{% for key, ds in datasets.items %}
+<div class="card">
+  <h3>{{ds.label}}</h3>
+  <p class="subtle">{{ds.description}}</p>
+  <a class="btn" href="{% url 'data_exchange:template' key %}">Download Template</a>
+  <a class="btn gold" href="{% url 'data_exchange:upload' key %}">Upload Data</a>
+  <a class="btn gray" href="{% url 'data_exchange:export' key %}">Export Data</a>
+</div>
+{% endfor %}
+</div>
+
+<div class="card">
+<h2>Recent Upload / Download Activity</h2>
+<table>
+<tr><th>Reference</th><th>Data Set</th><th>Direction</th><th>Status</th><th>Success</th><th>Failed</th><th>User</th><th>Date</th></tr>
+{% for x in recent_jobs %}
+<tr>
+<td><a href="{% url 'data_exchange:job_detail' x.pk %}">{{x.reference}}</a></td>
+<td>{{x.dataset}}</td><td>{{x.get_direction_display}}</td><td>{{x.get_status_display}}</td>
+<td>{{x.successful_rows}}</td><td>{{x.failed_rows}}</td><td>{{x.performed_by}}</td><td>{{x.created_at}}</td>
+</tr>
+{% empty %}<tr><td colspan="8">No data-exchange jobs yet.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'debt_schedule' item.pk %}">{% csrf_token %}<button class="btn gold">Generate Debt Schedule PDF</button></form>
+<div class="card"><h1>{{item.reference}}</h1>
+<p><b>Creditor:</b> {{item.creditor}}</p><p><b>Borrower:</b> {{item.borrower}}</p><p><b>Project:</b> {{item.project|default:"-"}}</p>
+<p><b>Currency:</b> {{item.currency}}</p><p><b>Principal:</b> {{item.principal_amount}}</p><p><b>Interest Rate:</b> {{item.interest_rate}}%</p>
+<p><b>Disbursed:</b> {{item.disbursed_total}}</p><p><b>Principal Repaid:</b> {{item.principal_repaid_total}}</p><p><b>Outstanding Principal:</b> {{item.outstanding_principal}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+<a class="btn" href="{% url 'debt:disbursement_create' %}">Disbursement</a>
+<a class="btn" href="{% url 'debt:schedule_create' %}">Debt Service Schedule</a>
+<a class="btn gold" href="{% url 'debt:payment_create' %}">Debt Service Payment</a>
+</div>
+
+<div class="card"><h2>Disbursements</h2><table><tr><th>Reference</th><th>Expected</th><th>Received</th><th>Amount</th><th>Local Amount</th><th>Status</th><th></th></tr>
+{% for x in item.disbursements.all %}<tr><td>{{x.reference}}</td><td>{{x.expected_date|default:"-"}}</td><td>{{x.received_date|default:"-"}}</td><td>{{x.amount}} {{item.currency}}</td><td>{{x.local_currency_amount}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "expected" %}<form method="post" action="{% url 'debt:disbursement_receive' x.pk %}">{% csrf_token %}<button class="btn">Receive</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No disbursements.</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h2>Debt Service Schedule</h2><table><tr><th>Due Date</th><th>Opening Principal</th><th>Principal Due</th><th>Interest</th><th>Fees</th><th>Outstanding</th><th>Status</th></tr>
+{% for x in item.service_schedule.all %}<tr><td>{{x.due_date}}</td><td>{{x.opening_principal}}</td><td>{{x.principal_due}}</td><td>{{x.interest_due}}</td><td>{{x.fees_due}}</td><td>{{x.outstanding_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No debt service schedule.</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h2>Debt Service Payments</h2><table><tr><th>Reference</th><th>Date</th><th>Principal</th><th>Interest</th><th>Fees</th><th>Total</th><th>GL Posted</th><th></th></tr>
+{% for x in item.debt_service_payments.all %}<tr><td>{{x.reference}}</td><td>{{x.payment_date}}</td><td>{{x.principal_paid}}</td><td>{{x.interest_paid}}</td><td>{{x.fees_paid}}</td><td>{{x.total_payment}}</td><td>{{x.posted_to_ledger|yesno:"Yes,No"}}</td><td>{% if not x.posted_to_ledger %}<form method="post" action="{% url 'debt:payment_post' x.pk %}">{% csrf_token %}<button class="btn">Post GL</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="8">No debt service payments.</td></tr>{% endfor %}</table></div>
+{% endblock %}

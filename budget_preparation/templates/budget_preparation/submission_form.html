@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>New Budget Submission</h1><form method="post">{% csrf_token %}{{form.as_p}}<h3>Programme / Account Lines</h3>{{formset.management_form}}
+<table><tr><th>Programme</th><th>Account</th><th>Economic Class.</th><th>Activity</th><th>Recurrent</th><th>Development</th><th>Year 2</th><th>Year 3</th></tr>
+{% for f in formset %}<tr><td>{{f.programme}}{{f.id}}</td><td>{{f.account}}</td><td>{{f.economic_classification}}</td><td>{{f.activity}}</td><td>{{f.recurrent_amount}}</td><td>{{f.development_amount}}</td><td>{{f.year2_amount}}</td><td>{{f.year3_amount}}</td></tr>{% endfor %}
+</table><br><button class="btn gold">Save Submission</button></form></div>{% endblock %}

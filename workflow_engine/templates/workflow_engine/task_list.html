@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>My Approval Tasks</h1></div>
+<div class="card"><table><tr><th>Transaction</th><th>Module</th><th>Step</th><th>Role</th><th>Amount</th><th>Due</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.instance.transaction_reference}}</td><td>{{x.instance.module}}</td><td>{{x.step.name}}</td><td>{{x.assigned_role}}</td><td>{{x.instance.amount}}</td><td>{{x.due_at|default:"-"}}</td><td><a class="btn" href="{% url 'workflow_engine:task_detail' x.pk %}">Review</a></td></tr>{% empty %}<tr><td colspan="7">No pending tasks.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Revenue Management</h1>
+<a class="btn gold" href="{% url 'revenue:assessment_create' %}">New Assessment</a>
+<a class="btn" href="{% url 'revenue:collection_create' %}">Record Collection</a>
+<a class="btn" href="{% url 'revenue:deposit_create' %}">Create Deposit</a>
+<a class="btn gray" href="{% url 'revenue:source_list' %}">Revenue Sources</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{source_count}}</div>Revenue Sources</div>
+<div class="card"><div class="metric">{{payer_count}}</div>Payers</div>
+<div class="card"><div class="metric">{{assessment_count}}</div>Assessments</div>
+<div class="card"><div class="metric">{{collection_count}}</div>Collections</div>
+<div class="card"><div class="metric">D{{total_collected}}</div>Total Collected</div>
+<div class="card"><div class="metric">D{{total_outstanding}}</div>Outstanding</div>
+</div>
+<div class="card"><h2>Recent Collections</h2><table><tr><th>Reference</th><th>Payer</th><th>Revenue Source</th><th>Amount</th><th>Date</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'revenue:collection_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.assessment.payer}}</td><td>{{x.assessment.revenue_source}}</td><td>{{x.amount}}</td><td>{{x.collection_date}}</td></tr>{% empty %}<tr><td colspan="5">No collections.</td></tr>{% endfor %}
+</table></div>{% endblock %}

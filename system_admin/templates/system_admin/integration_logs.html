@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Integration Logs</h1></div>
+<div class="card"><table><tr><th>Date</th><th>Endpoint</th><th>Direction</th><th>Operation</th><th>Correlation ID</th><th>Status</th><th>HTTP</th><th>Error</th></tr>
+{% for x in items %}<tr><td>{{x.created_at}}</td><td>{{x.endpoint|default:"-"}}</td><td>{{x.get_direction_display}}</td><td>{{x.operation}}</td><td>{{x.correlation_id}}</td><td>{{x.get_status_display}}</td><td>{{x.http_status|default:"-"}}</td><td>{{x.error_message}}</td></tr>{% empty %}<tr><td colspan="8">No integration logs.</td></tr>{% endfor %}</table></div>{% endblock %}

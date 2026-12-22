@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Consolidated Statement</button>
+<div class="card"><h1>Consolidated Government Financial Statement</h1><p>{{item.reference}} — {{item.group}} — {{item.fiscal_year}}</p><form method="get"><select name="statement" onchange="this.form.submit()">{% for code,name in statement_types %}<option value="{{code}}" {% if code == statement_type %}selected{% endif %}>{{name}}</option>{% endfor %}</select></form></div><div class="card"><table><tr><th>Code</th><th>Line</th><th>Consolidated Amount</th></tr>{% for x in rows %}<tr><td>{{x.line.code}}</td><td>{{x.line.name}}</td><td>D{{x.amount}}</td></tr>{% empty %}<tr><td colspan="3">No mapped lines.</td></tr>{% endfor %}</table></div>{% endblock %}

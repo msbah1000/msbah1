@@ -1,0 +1,73 @@
+﻿{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Payslip Lookup</h1>
+<p>Enter Employee ID (or employee number), month, and year to preview a payslip. Then print or export as PDF.</p>
+<form method="get" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label>Employee ID / Number<br><input type="text" name="employee_id" value="{{employee_id}}" placeholder="e.g. 202735" required></label>
+  <label>Month<br><select name="month" required><option value="">-- Month --</option>{% for n,label in months %}<option value="{{n}}" {% if month == n|stringformat:"s" %}selected{% endif %}>{{n}} - {% if n == 1 %}January{% elif n == 2 %}February{% elif n == 3 %}March{% elif n == 4 %}April{% elif n == 5 %}May{% elif n == 6 %}June{% elif n == 7 %}July{% elif n == 8 %}August{% elif n == 9 %}September{% elif n == 10 %}October{% elif n == 11 %}November{% elif n == 12 %}December{% endif %}</option>{% endfor %}</select></label>
+  <label>Year<br><input type="text" name="year" value="{{year}}" placeholder="e.g. 2026" required></label>
+  <button class="btn" type="submit">Preview Payslip</button>
+</form>
+</div>
+
+{% if message %}<div class="card"><p style="color:#b45309">{{message}}</p></div>{% endif %}
+
+{% if entry %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 style="margin:0">Payslip Preview</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="{% url 'payroll:payslip_print' entry.id %}" target="_blank">Print / Export PDF</a>
+      <a class="btn" href="{% url 'payroll:run_detail' entry.payroll_run_id %}">Open Payroll Run</a>
+    </div>
+  </div>
+  <p style="color:#555;margin-top:6px">Run: {{entry.payroll_run.reference}} ({{entry.payroll_run.get_status_display}}) &nbsp;|&nbsp; Period: {{entry.payroll_run.period}} / {{entry.payroll_run.fiscal_year}}</p>
+
+  <table style="margin-top:10px">
+    <tr><th>Employee ID</th><td>{{entry.employee.id}}</td><th>Employee No</th><td>{{entry.employee.employee_number}}</td></tr>
+    <tr><th>Name</th><td>{{entry.employee.full_name|default:entry.employee}}</td><th>Organization</th><td>{{entry.employee.organization}}</td></tr>
+    <tr><th>Grade</th><td>{{entry.employee.grade}}</td><th>Bank Account</th><td>{{entry.bank_account_number}}</td></tr>
+  </table>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
+    <div>
+      <h3>Earnings</h3>
+      <table>
+        <tr><th>Pay Code</th><th style="text-align:right">Amount</th></tr>
+        <tr><td>Basic Salary</td><td style="text-align:right">D {{entry.basic_salary|floatformat:2}}</td></tr>
+        {% for a in allowance_rows %}
+        <tr><td>{{a.code}} - {{a.name}}</td><td style="text-align:right">D {{a.amount|floatformat:2}}</td></tr>
+        {% empty %}
+        {% if entry.allowances_total %}
+        <tr><td>Allowances (total)</td><td style="text-align:right">D {{entry.allowances_total|floatformat:2}}</td></tr>
+        {% endif %}
+        {% endfor %}
+        <tr><th>Total Gross</th><th style="text-align:right">D {{entry.gross_pay|floatformat:2}}</th></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Deductions</h3>
+      <table>
+        <tr><th>Pay Code</th><th style="text-align:right">Amount</th></tr>
+        {% for d in deduction_rows %}
+        <tr><td>{{d.code}} - {{d.name}}</td><td style="text-align:right">D {{d.amount|floatformat:2}}</td></tr>
+        {% empty %}
+        {% if entry.deductions_total %}
+        <tr><td>Deductions (total)</td><td style="text-align:right">D {{entry.deductions_total|floatformat:2}}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No deductions</td></tr>
+        {% endif %}
+        {% endfor %}
+        <tr><th>Total Deductions</th><th style="text-align:right">D {{entry.deductions_total|floatformat:2}}</th></tr>
+      </table>
+    </div>
+  </div>
+
+  <table style="margin-top:14px;max-width:420px">
+    <tr><th>Gross Pay</th><td style="text-align:right">D {{entry.gross_pay|floatformat:2}}</td></tr>
+    <tr><th>Total Deductions</th><td style="text-align:right">D {{entry.deductions_total|floatformat:2}}</td></tr>
+    <tr><th>Net Pay</th><td style="text-align:right;font-weight:bold">D {{entry.net_pay|floatformat:2}}</td></tr>
+  </table>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'project_summary' item.pk %}">{% csrf_token %}<button class="btn gold">Generate Project Summary PDF</button></form>
+<div class="card"><h1>{{item.project_code}} — {{item.name}}</h1>
+<p><b>Organization:</b> {{item.organization}}</p><p><b>Programme:</b> {{item.programme|default:"-"}}</p>
+<p><b>Approved Budget:</b> D{{item.approved_budget}}</p><p><b>Counterpart Funding:</b> D{{item.counterpart_funding}}</p>
+<p><b>Donor Commitment:</b> D{{item.donor_commitment_total}}</p><p><b>Disbursed:</b> D{{item.disbursed_total}}</p>
+<p><b>Expenditure:</b> D{{item.expenditure_total}}</p><p><b>Available Funds:</b> D{{item.available_funds}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+<a class="btn" href="{% url 'projects:agreement_create' %}">Funding Agreement</a>
+<a class="btn" href="{% url 'projects:disbursement_create' %}">Disbursement</a>
+<a class="btn" href="{% url 'projects:milestone_create' %}">Milestone</a>
+<a class="btn gold" href="{% url 'projects:expenditure_create' %}">Expenditure</a>
+<a class="btn gray" href="{% url 'projects:progress_create' %}">Progress Report</a>
+</div>
+
+<div class="card"><h2>Funding Agreements</h2><table><tr><th>Reference</th><th>Donor</th><th>Committed</th><th>Grant</th><th>Loan</th><th>Status</th></tr>
+{% for x in item.funding_agreements.all %}<tr><td>{{x.reference}}</td><td>{{x.donor}}</td><td>{{x.committed_amount}}</td><td>{{x.grant_amount}}</td><td>{{x.loan_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="6">No funding agreements.</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h2>Disbursements</h2><table><tr><th>Reference</th><th>Agreement</th><th>Amount</th><th>Status</th><th></th></tr>
+{% for x in item.disbursements.all %}<tr><td>{{x.reference}}</td><td>{{x.funding_agreement}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "expected" %}<form method="post" action="{% url 'projects:disbursement_receive' x.pk %}">{% csrf_token %}<button class="btn">Mark Received</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No disbursements.</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h2>Milestones</h2><table><tr><th>Title</th><th>Target</th><th>Weight</th><th>Physical Progress</th><th>Status</th></tr>
+{% for x in item.milestones.all %}<tr><td>{{x.title}}</td><td>{{x.target_date}}</td><td>{{x.weight_percent}}%</td><td>{{x.physical_progress_percent}}%</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="5">No milestones.</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h2>Project Expenditure</h2><table><tr><th>Reference</th><th>Date</th><th>Description</th><th>Amount</th><th>Source</th></tr>
+{% for x in item.expenditures.all %}<tr><td>{{x.reference}}</td><td>{{x.expenditure_date}}</td><td>{{x.description}}</td><td>{{x.amount}}</td><td>{{x.get_source_module_display}} {{x.source_reference}}</td></tr>{% empty %}<tr><td colspan="5">No expenditure recorded.</td></tr>{% endfor %}</table></div>
+{% endblock %}

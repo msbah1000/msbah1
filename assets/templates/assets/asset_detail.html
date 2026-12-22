@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'asset_form' item.pk %}">{% csrf_token %}<button class="btn gold">Generate Asset Form PDF</button></form>
+<div class="card"><h1>{{item.asset_tag}}</h1><p><b>Description:</b> {{item.description}}</p><p><b>Category:</b> {{item.category}}</p><p><b>Organization:</b> {{item.organization}}</p><p><b>Custodian:</b> {{item.custodian_name|default:"-"}}</p><p><b>Location:</b> {{item.location|default:"-"}}</p><p><b>Serial:</b> {{item.serial_number|default:"-"}}</p><p><b>Acquisition Cost:</b> D{{item.acquisition_cost}}</p><p><b>Accumulated Depreciation:</b> D{{item.accumulated_depreciation}}</p><p><b>Net Book Value:</b> D{{item.net_book_value}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+<a class="btn" href="{% url 'assets:transfer_create' %}">Transfer</a> <a class="btn" href="{% url 'assets:maintenance_create' %}">Maintenance</a> <a class="btn gold" href="{% url 'assets:disposal_create' %}">Disposal</a>
+</div>
+<div class="card"><h2>Maintenance</h2><table><tr><th>Reference</th><th>Date</th><th>Provider</th><th>Cost</th><th>Next Due</th></tr>{% for x in item.maintenance_records.all %}<tr><td>{{x.reference}}</td><td>{{x.maintenance_date}}</td><td>{{x.provider}}</td><td>{{x.cost}}</td><td>{{x.next_due_date|default:"-"}}</td></tr>{% empty %}<tr><td colspan="5">No maintenance records.</td></tr>{% endfor %}</table></div>
+{% endblock %}

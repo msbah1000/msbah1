@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Internal Controls & Continuous Monitoring</h1>
+  <p>Government-wide control exceptions, segregation-of-duties monitoring and compliance oversight.</p>
+  <a class="btn gold" href="{% url 'internal_controls:exception_list' %}">Control Exceptions</a>
+</div>
+
+<div class="grid">
+  <div class="card"><div class="metric">{{open_count}}</div><div class="metric-label">Open Exceptions</div></div>
+  <div class="card"><div class="metric">{{block_count}}</div><div class="metric-label">Blocking Controls</div></div>
+  <div class="card"><div class="metric">{{exception_count}}</div><div class="metric-label">Exceptions</div></div>
+  <div class="card"><div class="metric">{{warning_count}}</div><div class="metric-label">Warnings</div></div>
+  <div class="card"><div class="metric">{{sod_rules}}</div><div class="metric-label">Active SoD Rules</div></div>
+  <div class="card"><div class="metric">{{compliance_requirements}}</div><div class="metric-label">Compliance Requirements</div></div>
+</div>
+
+<div class="card">
+<h2>Recent Open Control Exceptions</h2>
+<table>
+<tr><th>Reference</th><th>BE</th><th>Module</th><th>Transaction</th><th>Severity</th><th>Title</th><th>Status</th></tr>
+{% for x in recent %}
+<tr>
+<td>{{x.reference}}</td>
+<td>{% if x.organization %}BE {{x.organization.be_code}}{% else %}Government{% endif %}</td>
+<td>{{x.module}}</td><td>{{x.transaction_reference|default:"-"}}</td>
+<td>{{x.get_severity_display}}</td><td>{{x.title}}</td><td>{{x.get_status_display}}</td>
+</tr>
+{% empty %}<tr><td colspan="7">No open control exceptions.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

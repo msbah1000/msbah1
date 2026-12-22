@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+<h1>Treasury Single Account & Cash Management</h1>
+<p>{% if current_user_is_agd %}BE 00 — Accountant General's Department central Treasury operations.{% else %}Your MDA Treasury/cash visibility is restricted to your Business Entity.{% endif %}</p>
+<a class="btn gold" href="{% url 'treasury:account_list' %}">Bank Accounts</a>
+{% if current_user_is_agd %}
+<a class="btn" href="{% url 'treasury:schedule_list' %}">Payment Schedule</a>
+<a class="btn" href="{% url 'treasury:batch_list' %}">Payment Batches</a>
+<a class="btn" href="{% url 'treasury:forecast_list' %}">Cash Forecast</a>
+<a class="btn" href="{% url 'treasury:transfer_list' %}">TSA Transfers</a>
+<a class="btn" href="{% url 'treasury:statement_list' %}">Bank Statements</a>
+<a class="btn" href="{% url 'treasury:reconciliation_list' %}">Reconciliation</a>
+{% endif %}
+</div>
+
+<div class="grid">
+<div class="card"><div class="metric">{{account_count}}</div><div class="metric-label">Active Government Bank Accounts</div></div>
+<div class="card"><div class="metric">D{{total_cash}}</div><div class="metric-label">Cash Balance</div></div>
+{% if current_user_is_agd %}
+<div class="card"><div class="metric">{{pending_batches}}</div><div class="metric-label">Submitted Payment Batches</div></div>
+<div class="card"><div class="metric">{{unreconciled}}</div><div class="metric-label">Unreconciled Statements</div></div>
+{% endif %}
+</div>
+
+{% if position %}
+<div class="card"><h2>Daily Treasury Position — {{position.position_date}}</h2>
+<table><tr><th>Total Bank Cash</th><th>Scheduled Payments</th><th>Forecast Inflows</th><th>Forecast Outflows</th><th>Minimum Buffer</th><th>Available Cash</th></tr>
+<tr><td>D{{position.total_bank_cash}}</td><td>D{{position.scheduled_payments}}</td><td>D{{position.forecast_inflows}}</td><td>D{{position.forecast_outflows}}</td><td>D{{position.minimum_buffer}}</td><td><b>D{{position.available_cash}}</b></td></tr>
+</table></div>
+{% endif %}
+
+{% if current_user_is_agd %}
+<div class="card"><h2>Recent Treasury Payment Batches</h2><table><tr><th>Reference</th><th>Bank Account</th><th>Date</th><th>Total</th><th>Status</th></tr>
+{% for x in recent_batches %}<tr><td><a href="{% url 'treasury:batch_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.bank_account}}</td><td>{{x.batch_date}}</td><td>D{{x.total_amount}}</td><td>{{x.get_status_display}}</td></tr>
+{% empty %}<tr><td colspan="5">No Treasury payment batches.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

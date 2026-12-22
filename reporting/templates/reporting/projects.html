@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Project Summary</button>
+<div class="card"><h1>Project Portfolio Summary</h1></div>{% include "reporting/_filters.html" %}
+<div class="grid"><div class="card"><div class="metric">{{summary.projects}}</div>Projects</div><div class="card"><div class="metric">D{{summary.approved_budget}}</div>Approved Budget</div><div class="card"><div class="metric">D{{summary.disbursed}}</div>Disbursed</div><div class="card"><div class="metric">D{{summary.expenditure}}</div>Expenditure</div></div>{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Dimensional Ledger Analysis</button>
+<div class="card">
+<h1>{% if consolidated %}Government Consolidated{% else %}MDA{% endif %} Dimensional Ledger Analysis</h1>
+<form method="get">
+<label>Classification</label>
+<select name="dimension" onchange="this.form.submit()">
+{% for code,name in dimension_types %}
+<option value="{{code}}" {% if selected == code %}selected{% endif %}>{{name}}</option>
+{% endfor %}
+</select>
+</form>
+</div>
+<div class="card"><table><tr><th>{{dimension_label}} Code</th><th>{{dimension_label}}</th><th>Debit</th><th>Credit</th><th>Net</th></tr>
+{% for x in items %}
+<tr><td>
+{% if selected == "fund" %}{{x.fund__code|default:"Unclassified"}}
+{% elif selected == "programme" %}{{x.programme__code|default:"Unclassified"}}
+{% elif selected == "project" %}{{x.project__code|default:"Unclassified"}}
+{% elif selected == "function" %}{{x.function__code|default:"Unclassified"}}
+{% elif selected == "economic" %}{{x.economic__code|default:"Unclassified"}}
+{% elif selected == "funding_source" %}{{x.funding_source__code|default:"Unclassified"}}
+{% elif selected == "location" %}{{x.location__code|default:"Unclassified"}}
+{% elif selected == "cost_centre" %}{{x.cost_centre__code|default:"Unclassified"}}
+{% else %}{{x.counterparty__code|default:"Unclassified"}}{% endif %}
+</td><td>
+{% if selected == "fund" %}{{x.fund__name|default:"Unclassified"}}
+{% elif selected == "programme" %}{{x.programme__name|default:"Unclassified"}}
+{% elif selected == "project" %}{{x.project__name|default:"Unclassified"}}
+{% elif selected == "function" %}{{x.function__name|default:"Unclassified"}}
+{% elif selected == "economic" %}{{x.economic__name|default:"Unclassified"}}
+{% elif selected == "funding_source" %}{{x.funding_source__name|default:"Unclassified"}}
+{% elif selected == "location" %}{{x.location__name|default:"Unclassified"}}
+{% elif selected == "cost_centre" %}{{x.cost_centre__name|default:"Unclassified"}}
+{% else %}{{x.counterparty__name|default:"Unclassified"}}{% endif %}
+</td><td>{{x.debit_total}}</td><td>{{x.credit_total}}</td><td>{{x.balance}}</td></tr>
+{% empty %}<tr><td colspan="5">No posted balances for this classification.</td></tr>{% endfor %}
+</table></div>{% endblock %}

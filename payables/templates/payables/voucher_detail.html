@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'payables:voucher_list' %}">← Back to Vouchers</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<form method="post" action="{% url 'official_docs:generate' 'payment_voucher' item.pk %}">
+  {% csrf_token %}
+  <button class="btn gold">Generate Payment Voucher PDF</button>
+</form>
+
+<div class="card">
+  <h1>{{ item.reference }}</h1>
+
+  <div style="padding:10px 12px;border-radius:8px;background:#eef5ff;margin-bottom:14px;">
+    <b>Originating Business Entity:</b>
+    BE {{ item.organization.be_code }} — {{ item.organization.name }}
+    {% if is_agd %}
+      <br><b>Current Processing Centre:</b> BE 00 — Accountant General's Department
+    {% endif %}
+  </div>
+
+  <p><b>Ministry / MDA:</b> {{ item.organization }}</p>
+  <p><b>Prepared By / User:</b> {{ item.prepared_by }}</p>
+  <p><b>Budget:</b> {{ item.budget_line }}</p>
+  <p><b>Purpose:</b> {{ item.purpose }}</p>
+  <p><b>Invoice:</b> {{ item.invoice }}</p>
+  <p><b>Payee:</b> {{ item.payee_name }}</p>
+
+  <p><b>Amount Excluding Tax/VAT:</b> D{{ item.amount_excluding_tax }}</p>
+  <p><b>Tax / VAT:</b> D{{ item.tax_vat_amount }}</p>
+  <p><b>Amount Including Tax/VAT:</b> D{{ item.amount_including_tax }}</p>
+  <p><b>Deductions:</b> D{{ item.total_deductions }}</p>
+  <p><b>Net Payment:</b> D{{ item.net_amount }}</p>
+
+  <p><b>Bank:</b> {{ item.bank_name|default:"-" }}</p>
+  <p><b>Account:</b> {{ item.bank_account_number|default:"-" }}</p>
+  <p><b>Status:</b> {{ item.get_status_display }}</p>
+</div>
+
+<div class="card">
+  <h2>Four-Stage Government Approval Trail</h2>
+  <table>
+    <tr>
+      <th>Stage</th><th>Business Entity</th><th>Officer</th><th>Date/Time</th>
+    </tr>
+    <tr>
+      <td>MDA Approver 1</td>
+      <td>BE {{ item.organization.be_code }}</td>
+      <td>{{ item.mda_approver_1|default:"Pending" }}</td>
+      <td>{{ item.mda_approved_1_at|default:"-" }}</td>
+    </tr>
+    <tr>
+      <td>MDA Approver 2</td>
+      <td>BE {{ item.organization.be_code }}</td>
+      <td>{{ item.mda_approver_2|default:"Pending" }}</td>
+      <td>{{ item.mda_approved_2_at|default:"-" }}</td>
+    </tr>
+    <tr>
+      <td>AGD Approver 1</td>
+      <td>BE 00</td>
+      <td>{{ item.agd_approver_1|default:"Pending" }}</td>
+      <td>{{ item.agd_approved_1_at|default:"-" }}</td>
+    </tr>
+    <tr>
+      <td>AGD Approver 2 / Final Authorization</td>
+      <td>BE 00</td>
+      <td>{{ item.agd_approver_2|default:"Pending" }}</td>
+      <td>{{ item.agd_approved_2_at|default:"-" }}</td>
+    </tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Available Action</h2>
+
+  {% if item.status == "draft" and not is_agd %}
+    <form method="post" action="{% url 'payables:voucher_submit' item.pk %}">
+      {% csrf_token %}
+      <button class="btn gold">Submit to MDA Approver 1</button>
+    </form>
+  {% endif %}
+
+  {% if can_mda_approve_1 %}
+    <form method="post" action="{% url 'payables:voucher_mda_approve_1' item.pk %}">
+      {% csrf_token %}
+      <button class="btn">MDA Approver 1 — Approve</button>
+    </form>
+  {% endif %}
+
+  {% if can_mda_approve_2 %}
+    <form method="post" action="{% url 'payables:voucher_mda_approve_2' item.pk %}">
+      {% csrf_token %}
+      <button class="btn gold">MDA Approver 2 — Approve & Send to AGD</button>
+    </form>
+  {% endif %}
+
+  {% if can_agd_approve_1 %}
+    <form method="post" action="{% url 'payables:voucher_agd_approve_1' item.pk %}">
+      {% csrf_token %}
+      <button class="btn">AGD Approver 1 — Process & Approve</button>
+    </form>
+  {% endif %}
+
+  {% if can_agd_approve_2 %}
+    <form method="post" action="{% url 'payables:voucher_agd_approve_2' item.pk %}">
+      {% csrf_token %}
+      <button class="btn gold">AGD Approver 2 — Final Approval</button>
+    </form>
+  {% endif %}
+
+  {% if can_pay %}
+    <form method="post" action="{% url 'payables:voucher_pay' item.pk %}">
+      {% csrf_token %}
+      <label>Bank / Payment Reference</label>
+      <input name="payment_reference" required>
+      <br><br>
+      <button class="btn">Execute Government Payment</button>
+    </form>
+  {% endif %}
+
+  {% if item.status == "paid" %}
+    <p><b>Payment Reference:</b> {{ item.payment_reference }}</p>
+    <p><b>Paid:</b> {{ item.paid_at }}</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+GIFMIS PHASE 37 — IDENTITY, ACCESS GOVERNANCE & PRIVILEGED ACCESS
+================================================================
+
+Purpose
+-------
+Strengthen access control around the existing accounts/system_admin architecture
+without replacing the canonical Django Group + RoleProfile model.
+
+Features
+--------
+- Time-limited privileged access grants
+- Independent privileged-access approval
+- Temporary role delegation
+- Cross-BE delegation prevention
+- Government/MDA access review campaigns
+- User access-review items
+- Login/security risk-event register
+- Baseline access policy
+- MFA policy readiness
+- Privileged-access audit logging
+- Access-review support
+
+Important architectural rule
+----------------------------
+This app does NOT replace:
+- accounts.User
+- Django Group
+- system_admin.RoleProfile
+- system_admin.UserSecurityProfile
+
+Those remain canonical. Phase 37 governs and reviews their use.
+
+Install
+-------
+1. Back up:
+   Copy-Item .\\db.sqlite3 .\\db_before_phase37.sqlite3
+
+2. Copy `access_governance` into the GIFMIS project root.
+
+3. Add to config/settings.py:
+       "access_governance",
+
+4. Run:
+   python manage.py check
+   python manage.py makemigrations access_governance
+   python manage.py migrate --plan
+   python manage.py migrate
+   python manage.py seed_access_governance
+   python manage.py test access_governance
+   python manage.py test
+
+Production note
+---------------
+The `require_mfa` policy is an access-governance requirement flag. Actual MFA/SSO
+must later be connected to the Government identity provider or a supported
+OIDC/SAML/WebAuthn/TOTP implementation. Do not treat the presence of this model
+as proof that MFA is already technically enforced at login.

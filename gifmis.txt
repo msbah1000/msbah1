@@ -1,0 +1,41 @@
+Phase 40 is ready.
+
+[Download GIFMIS Phase 40 — Production Hardening, Backup/DR & Operations](sandbox:/mnt/data/GIFMIS_Phase40_Production_Hardening_DR_Operations_Patch.zip)
+
+This phase adds the `operations_center` app for service-health monitoring, backup verification, disaster-recovery testing, release/deployment controls, operational incidents, and production-readiness checks.
+
+After extracting it, add:
+
+```python
+"operations_center",
+```
+
+to `INSTALLED_APPS`, and add:
+
+```python
+path("operations/", include("operations_center.urls")),
+```
+
+to `config/urls.py`.
+
+Then run:
+
+```powershell
+python manage.py check
+python manage.py makemigrations operations_center
+python manage.py migrate --plan
+python manage.py migrate
+python manage.py seed_operations_center
+python manage.py run_health_checks
+python manage.py test operations_center
+python manage.py test
+python manage.py production_readiness
+```
+
+The operations dashboard will be available at:
+
+```text
+http://127.0.0.1:8000/operations/
+```
+
+The production-readiness command is intentionally stricter than the normal development check. It will flag things such as `DEBUG=True` and SQLite usage because those should be addressed before national production deployment.

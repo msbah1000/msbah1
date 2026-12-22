@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIFMIS — Module Manual: Assets, Projects &amp; Debt</title>
+<style>
+  :root {
+    --navy:#062651; --blue:#165DFF; --gold:#f2c400; --green:#0aa34f;
+    --red:#d9252d; --muted:#64748b; --bg:#f6f9fd; --card:#ffffff;
+    --line:#dce5f0; --ink:#102a5a;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:"Segoe UI",Arial,sans-serif; line-height:1.6; color:#334155; margin:0; padding:0; background:var(--bg); }
+  .manual-container { max-width:1200px; margin:0 auto; padding:24px; }
+  .manual-header { background:linear-gradient(135deg,#062651 0%,#0b4180 100%); color:#fff; padding:40px; border-radius:16px; margin-bottom:30px; box-shadow:0 8px 32px rgba(6,38,81,0.3); }
+  .manual-header h1 { margin:0 0 12px; font-size:28px; }
+  .manual-header .subtitle { font-size:16px; opacity:0.9; }
+  .manual-header .meta { margin-top:16px; font-size:13px; opacity:0.85; display:flex; gap:24px; flex-wrap:wrap; }
+  .toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:30px; box-shadow:0 4px 12px rgba(10,44,92,0.06); }
+  .toc h2 { margin-top:0; color:var(--navy); font-size:20px; border-bottom:2px solid var(--gold); padding-bottom:8px; }
+  .toc ul { list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .toc li { margin:0; }
+  .toc a { color:#165DFF; text-decoration:none; padding:8px 12px; border-radius:6px; display:block; background:#f8fafc; border:1px solid #e2e8f0; }
+  .toc a:hover { background:#eef4ff; border-color:#165DFF; }
+  .module { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:30px; overflow:hidden; box-shadow:0 4px 12px rgba(10,44,92,0.06); }
+  .module-header { background:var(--navy); color:#fff; padding:16px 24px; }
+  .module-header h2 { margin:0; font-size:20px; }
+  .module-body { padding:24px; }
+  .module-body h3 { color:var(--navy); font-size:16px; margin-top:20px; margin-bottom:8px; }
+  .module-body p { margin:8px 0; }
+  .field-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+  .field-table th { background:#f6f9fd; color:#334d70; text-align:left; padding:8px 10px; border:1px solid var(--line); font-size:12px; }
+  .field-table td { padding:8px 10px; border:1px solid var(--line); }
+  .field-table tr:nth-child(even) { background:#f8fafc; }
+  .proc-step { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:8px 0; }
+  .proc-step b { color:var(--navy); }
+  .screenshot { border:1px solid var(--line); border-radius:8px; background:#f1f5f9; padding:16px; margin:12px 0; text-align:center; color:var(--muted); font-style:italic; font-size:13px; }
+  .screenshot b { color:var(--ink); font-style:normal; }
+  .callout { background:#fffbeb; border-left:4px solid var(--gold); padding:12px 16px; margin:12px 0; border-radius:0 8px 8px 0; }
+  .callout.warning { background:#fef3e2; border-left-color:#f67800; }
+  .callout.info { background:#eef4ff; border-left-color:#165DFF; }
+  .callout b { display:block; margin-bottom:4px; }
+  .nav-flow { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:13px; }
+  .nav-flow .step { background:#165DFF; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; }
+  .nav-flow .arrow { color:var(--muted); }
+  .console { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8px; font-family:"Courier New",monospace; font-size:12px; margin:12px 0; overflow-x:auto; }
+  .console .prompt { color:#58a6ff; }
+  .console .output { color:#7ee787; margin-left:20px; }
+  .footer { margin-top:40px; padding:24px; background:var(--navy); color:#fff; border-radius:12px; text-align:center; font-size:13px; }
+  h1,h2,h3 { color:var(--ink); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:bold; margin-right:6px; }
+  .badge.mod { background:#165DFF; color:#fff; }
+  .badge.asset { background:#0aa34f; color:#fff; }
+  .badge.proj { background:#8d22b3; color:#fff; }
+  .badge.debt { background:#f67800; color:#fff; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:768px) { .two-col { grid-template-columns:1fr; } .manual-container { padding:12px; } }
+  @media print { body { background:#fff; } .module { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="manual-container">
+
+  <div class="manual-header">
+    <h1>GIFMIS — Module Manual: Assets, Projects &amp; Debt</h1>
+    <div class="subtitle">Assets &amp; Inventory &bull; Projects &amp; Donor Funds &bull; Debt Management &bull; Contracts &bull; Cash Planning &bull; Advances &amp; Imprest</div>
+    <div class="meta">
+      <span><b>Group:</b> 4 of 5 — Assets / Projects / Debt</span>
+      <span><b>Version:</b> 2.0.0</span>
+      <span><b>Fiscal Year:</b> 2027</span>
+      <span><b>Base Currency:</b> Dalasi (GMD)</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h2>Modules in This Group</h2>
+    <ul>
+      <li><a href="#assets">Assets &amp; Inventory</a></li>
+      <li><a href="#projects">Projects &amp; Donor Funds</a></li>
+      <li><a href="#debt">Debt Management</a></li>
+      <li><a href="#contracts">Contracts</a></li>
+      <li><a href="#cash-planning">Cash Planning</a></li>
+      <li><a href="#advances">Advances &amp; Imprest</a></li>
+    </ul>
+  </div>
+
+  <!-- ASSETS -->
+  <div class="module" id="assets">
+    <div class="module-header"><h2>Assets &amp; Inventory <span class="badge asset">AST</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage government assets: acquisition, depreciation, transfer, maintenance, disposal, and inventory stock.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Asset Category</td><td>Category of asset (e.g., vehicles, buildings, equipment)</td></tr>
+        <tr><td>Asset</td><td>Individual asset record with tag, category, custodian, value</td></tr>
+        <tr><td>Asset Transfer</td><td>Transfer of asset between custodians or locations</td></tr>
+        <tr><td>Asset Maintenance</td><td>Maintenance record and cost for an asset</td></tr>
+        <tr><td>Asset Depreciation</td><td>Depreciation calculation and posting</td></tr>
+        <tr><td>Store</td><td>Inventory store or warehouse location</td></tr>
+        <tr><td>Stock Balance</td><td>Current stock level by item and store</td></tr>
+        <tr><td>Stock Movement</td><td>Stock in/out movements with reference documents</td></tr>
+      </table>
+      <div class="callout info"><b>Depreciation:</b> Assets are depreciated over their useful life. Depreciation runs post to the general ledger.</div>
+      <div class="screenshot"><b>Screenshot:</b> Asset register with tags, categories, custodians, acquisition dates, and net book value.</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="module" id="projects">
+    <div class="module-header"><h2>Projects &amp; Donor Funds <span class="badge proj">PROJ</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage donor-funded projects: donors, funding agreements, disbursements, milestones, and progress reports.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Donor</td><td>Donor organization (bilateral, multilateral, etc.)</td></tr>
+        <tr><td>Project</td><td>Donor-funded project with budget, timeline, and objectives</td></tr>
+        <tr><td>Funding Agreement</td><td>Legal agreement between government and donor</td></tr>
+        <tr><td>Project Disbursement</td><td>Disbursement of donor funds to the project</td></tr>
+        <tr><td>Project Milestone</td><td>Key project milestone with target and actual dates</td></tr>
+        <tr><td>Project Progress Report</td><td>Periodic report on project progress and expenditure</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot:</b> Project portfolio showing approved budget, disbursed amount, expenditure, and balance.</div>
+    </div>
+  </div>
+
+  <!-- DEBT -->
+  <div class="module" id="debt">
+    <div class="module-header"><h2>Debt Management <span class="badge debt">DEBT</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage public debt: creditors, loan agreements, disbursements, debt service schedules, and guarantees.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Creditor</td><td>Lender (bilateral, multilateral, commercial)</td></tr>
+        <tr><td>Loan Agreement</td><td>Loan terms: amount, interest rate, maturity, grace period</td></tr>
+        <tr><td>Debt Disbursement</td><td>Drawdown of loan funds</td></tr>
+        <tr><td>Debt Service Schedule</td><td>Scheduled principal and interest payments</td></tr>
+        <tr><td>Debt Service Payment</td><td>Actual debt service payment recorded</td></tr>
+        <tr><td>Government Guarantee</td><td>Guarantee issued by government for third-party debt</td></tr>
+      </table>
+      <div class="callout info"><b>BE 50:</b> National Debt Service (BE 50) is the central entity for all central government debt management.</div>
+      <div class="screenshot"><b>Screenshot:</b> Debt service schedule showing principal, interest, due dates, and outstanding amounts.</div>
+    </div>
+  </div>
+
+  <!-- CONTRACTS -->
+  <div class="module" id="contracts">
+    <div class="module-header"><h2>Contracts <span class="badge mod">CON</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage government contracts: creation, performance tracking, variations, and closeout.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Contract</td><td>Government contract with parties, value, dates, and terms</td></tr>
+        <tr><td>Contract Performance</td><td>Performance tracking against contract milestones</td></tr>
+        <tr><td>Contract Variation</td><td>Approved changes to contract scope or value</td></tr>
+        <tr><td>Contract Closeout</td><td>Final closeout and release of retention</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot:</b> Contract list with values, dates, status, and performance indicators.</div>
+    </div>
+  </div>
+
+  <!-- CASH PLANNING -->
+  <div class="module" id="cash-planning">
+    <div class="module-header"><h2>Cash Planning <span class="badge mod">CASH</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Plan cash flows: cash plans, monthly releases, treasury warrants, TSA allocation decisions, and cash forecasts.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Cash Plan</td><td>Annual cash flow plan by MDA and month</td></tr>
+        <tr><td>Cash Plan Month</td><td>Monthly breakdown of planned inflows and outflows</td></tr>
+        <tr><td>Treasury Cash Forecast</td><td>Forecast of TSA balance and cash position</td></tr>
+        <tr><td>Cash Warrant</td><td>Treasury warrant authorizing cash release</td></tr>
+        <tr><td>Monthly Release</td><td>Monthly budget release to MDAs</td></tr>
+        <tr><td>TSA Allocation Decision</td><td>Decision on TSA fund allocation</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot:</b> Cash plan with monthly flow projections, cumulative balances, and release decisions.</div>
+    </div>
+  </div>
+
+  <!-- ADVANCES -->
+  <div class="module" id="advances">
+    <div class="module-header"><h2>Advances &amp; Imprest <span class="badge mod">ADV</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage staff advances, petty cash funds, advance retirements, and staff claims.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Advance Type</td><td>Type of advance (e.g., travel, imprest, salary advance)</td></tr>
+        <tr><td>Staff Advance</td><td>Advance paid to a staff member</td></tr>
+        <tr><td>Advance Retirement</td><td>Retirement (repayment or offset) of a staff advance</td></tr>
+        <tr><td>Petty Cash Fund</td><td>Petty cash fund assigned to an officer</td></tr>
+        <tr><td>Petty Cash Transaction</td><td>Petty cash expenditure transaction</td></tr>
+        <tr><td>Staff Claim</td><td>Staff reimbursement claim</td></tr>
+      </table>
+      <div class="callout info"><b>Retirement:</b> Staff advances must be retired (accounted for) within the specified period. Unretired advances are shown as outstanding.</div>
+      <div class="screenshot"><b>Screenshot:</b> Staff advance form with amount, purpose, retirement schedule, and status.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><b>GIFMIS 2.0.0 — Module Manual: Assets, Projects &amp; Debt</b><br>
+    Republic of The Gambia | Ministry of Finance and Economic Affairs<br>
+    See <i>GIFMIS_Consolidated_User_Manual.html</i> for the complete system overview.</p>
+  </div>
+
+</div>
+</body>
+</html>

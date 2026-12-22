@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Government Asset Register</h1><a class="btn gold" href="{% url 'assets:asset_create' %}">Register Asset</a></div>
+<div class="card"><table><tr><th>Asset Tag</th><th>Description</th><th>Category</th><th>Organization</th><th>Custodian</th><th>Cost</th><th>NBV</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'assets:asset_detail' x.pk %}">{{x.asset_tag}}</a></td><td>{{x.description}}</td><td>{{x.category}}</td><td>{{x.organization}}</td><td>{{x.custodian_name}}</td><td>{{x.acquisition_cost}}</td><td>{{x.net_book_value}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="8">No assets.</td></tr>{% endfor %}
+</table></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Treasury Cash Forecasts</h1><a class="btn gold" href="{% url 'cash_planning:forecast_create' %}">New Forecast</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Period</th><th>Opening</th><th>Inflows</th><th>Outflows</th><th>Closing</th><th>Buffer</th><th>Gap</th><th>Status</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.period}}</td><td>{{x.opening_cash}}</td><td>{{x.projected_inflows}}</td><td>{{x.projected_outflows}}</td><td>{{x.closing_cash}}</td><td>{{x.minimum_cash_buffer}}</td><td>{{x.liquidity_gap}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "draft" %}<form method="post" action="{% url 'cash_planning:forecast_approve' x.pk %}">{% csrf_token %}<button class="btn">Approve</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="10">No forecasts.</td></tr>{% endfor %}</table></div>{% endblock %}

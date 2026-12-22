@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block back_nav %}
+<div class="back-nav">
+  <a class="back-btn" href="{% url 'reporting:dashboard' %}">← Back to Reporting</a>
+  <a class="back-btn gold" href="{% url 'portal:dashboard' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}
+{% block content %}
+<button class="btn gold" onclick="window.print()" style="margin-bottom:12px;">🖨 Print Asset Summary</button>
+<div class="card"><h1>Asset & Inventory Summary</h1></div>{% include "reporting/_filters.html" %}
+<div class="grid"><div class="card"><div class="metric">{{summary.asset_count}}</div>Asset Count</div><div class="card"><div class="metric">D{{summary.acquisition}}</div>Acquisition Value</div><div class="card"><div class="metric">D{{summary.depreciation}}</div>Accumulated Depreciation</div><div class="card"><div class="metric">D{{summary.nbv}}</div>Net Book Value</div><div class="card"><div class="metric">D{{summary.inventory_value}}</div>Inventory Value</div></div>{% endblock %}

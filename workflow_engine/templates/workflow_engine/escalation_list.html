@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Workflow Escalations</h1><a class="btn gold" href="{% url 'workflow_engine:escalation_create' %}">New Rule</a>
+<form method="post" action="{% url 'workflow_engine:escalation_run' %}" style="display:inline">{% csrf_token %}<button class="btn">Run Escalation Scan</button></form></div>
+<div class="card"><table><tr><th>Workflow</th><th>Step</th><th>After Hours</th><th>Escalate To</th><th>Active</th></tr>
+{% for x in items %}<tr><td>{{x.workflow}}</td><td>{{x.step}}</td><td>{{x.after_hours}}</td><td>{{x.escalate_to_role}}</td><td>{{x.active|yesno:"Yes,No"}}</td></tr>{% empty %}<tr><td colspan="5">No escalation rules.</td></tr>{% endfor %}</table></div>{% endblock %}

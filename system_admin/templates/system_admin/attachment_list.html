@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Document Attachments</h1><a class="btn gold" href="{% url 'system_admin:attachment_create' %}">Upload Attachment</a></div>
+<div class="card"><table><tr><th>Date</th><th>Module</th><th>Transaction</th><th>Title</th><th>Checksum</th><th>Confidential</th><th>Uploaded By</th></tr>
+{% for x in items %}<tr><td>{{x.uploaded_at}}</td><td>{{x.module}}</td><td>{{x.transaction_reference}}</td><td>{{x.title}}</td><td>{{x.checksum_sha256|slice:":16"}}...</td><td>{{x.confidential|yesno:"Yes,No"}}</td><td>{{x.uploaded_by}}</td></tr>{% empty %}<tr><td colspan="7">No attachments.</td></tr>{% endfor %}</table></div>{% endblock %}

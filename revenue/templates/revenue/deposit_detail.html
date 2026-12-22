@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Bank Account:</b> {{item.bank_account}}</p><p><b>Date:</b> {{item.deposit_date}}</p><p><b>Amount:</b> D{{item.amount}}</p><p><b>Status:</b> {{item.get_status_display}}</p>
+{% if item.status == "draft" %}<form method="post" action="{% url 'revenue:deposit_confirm' item.pk %}">{% csrf_token %}<button class="btn gold">Confirm Deposit</button></form>{% endif %}
+</div>
+<div class="card"><table><tr><th>Collection</th><th>Payer</th><th>Amount</th></tr>{% for x in item.items.all %}<tr><td>{{x.collection}}</td><td>{{x.collection.assessment.payer}}</td><td>{{x.amount}}</td></tr>{% endfor %}</table></div>{% endblock %}

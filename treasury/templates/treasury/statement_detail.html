@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.reference}}</h1><p><b>Account:</b> {{item.bank_account}}</p><p><b>Statement Date:</b> {{item.statement_date}}</p><p><b>Opening:</b> D{{item.opening_balance}} &nbsp; <b>Closing:</b> D{{item.closing_balance}}</p>
+<form method="post" action="{% url 'treasury:statement_match' item.pk %}">{% csrf_token %}<button class="btn gold">Auto-Match Bank Transactions</button></form></div>
+<div class="card"><table><tr><th>Date</th><th>Reference</th><th>Description</th><th>Debit</th><th>Credit</th><th>Matched</th><th>Matched Source</th></tr>
+{% for x in item.lines.all %}<tr><td>{{x.transaction_date}}</td><td>{{x.bank_reference|default:"-"}}</td><td>{{x.description}}</td><td>{{x.debit}}</td><td>{{x.credit}}</td><td>{{x.matched|yesno:"Yes,No"}}</td><td>{% if x.matched_source_reference %}{{x.matched_source_module}} / {{x.matched_source_reference}}{% elif x.matched_payment %}{{x.matched_payment}}{% else %}-{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No statement lines.</td></tr>{% endfor %}
+</table></div>{% endblock %}

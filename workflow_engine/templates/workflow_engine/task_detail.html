@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{item.instance.transaction_reference}}</h1>
+<p><b>Module:</b> {{item.instance.module}}</p><p><b>Transaction Type:</b> {{item.instance.transaction_type}}</p>
+<p><b>Amount:</b> D{{item.instance.amount}}</p><p><b>Workflow:</b> {{item.instance.workflow}}</p><p><b>Current Step:</b> {{item.step.name}}</p><p><b>Role:</b> {{item.assigned_role}}</p><p><b>Due:</b> {{item.due_at|default:"-"}}</p></div>
+<div class="card"><h2>Decision</h2><form method="post">{% csrf_token %}<label>Comments</label><textarea name="comments" rows="4"></textarea></form>
+<form method="post" action="{% url 'workflow_engine:task_action' item.pk 'approved' %}">{% csrf_token %}<textarea name="comments" placeholder="Approval comments"></textarea><button class="btn gold">Approve</button></form>
+{% if item.step.allow_return %}<form method="post" action="{% url 'workflow_engine:task_action' item.pk 'returned' %}">{% csrf_token %}<textarea name="comments" placeholder="Correction required"></textarea><button class="btn gray">Return for Correction</button></form>{% endif %}
+{% if item.step.allow_reject %}<form method="post" action="{% url 'workflow_engine:task_action' item.pk 'rejected' %}">{% csrf_token %}<textarea name="comments" placeholder="Reason for rejection"></textarea><button class="btn danger">Reject</button></form>{% endif %}
+</div>
+<div class="card"><h2>Approval History</h2><table><tr><th>Date</th><th>Action</th><th>By</th><th>Comments</th></tr>{% for h in item.instance.history.all %}<tr><td>{{h.created_at}}</td><td>{{h.action}}</td><td>{{h.action_by}}</td><td>{{h.comments}}</td></tr>{% empty %}<tr><td colspan="4">No history.</td></tr>{% endfor %}</table></div>
+{% endblock %}

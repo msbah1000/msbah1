@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Approved Establishment Posts</h1><a class="btn gold" href="{% url 'payroll:post_create' %}">New Post</a></div>
+<div class="card"><table><tr><th>Post Code</th><th>Title</th><th>Organization</th><th>Grade</th><th>Approved</th><th>Occupied</th><th>Vacant</th><th>Status</th></tr>
+{% for x in items %}<tr><td>{{x.post_code}}</td><td>{{x.title}}</td><td>{{x.organization}}</td><td>{{x.grade}}</td><td>{{x.approved_positions}}</td><td>{{x.occupied_positions}}</td><td>{{x.vacant_positions}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="8">No establishment posts.</td></tr>{% endfor %}
+</table></div>{% endblock %}

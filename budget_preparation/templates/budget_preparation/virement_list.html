@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Budget Virements</h1><a class="btn gold" href="{% url 'budget_preparation:virement_create' %}">New Virement</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Organization</th><th>From</th><th>To</th><th>Amount</th><th>Status</th><th></th></tr>
+{% for x in items %}<tr><td>{{x.reference}}</td><td>{{x.organization}}</td><td>{{x.from_budget_line}}</td><td>{{x.to_budget_line}}</td><td>{{x.amount}}</td><td>{{x.get_status_display}}</td><td>{% if x.status == "draft" or x.status == "submitted" %}<form method="post" action="{% url 'budget_preparation:virement_approve' x.pk %}">{% csrf_token %}<button class="btn">Approve</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No virements.</td></tr>{% endfor %}</table></div>{% endblock %}

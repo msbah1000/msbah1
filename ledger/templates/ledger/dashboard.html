@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>General Ledger</h1><p>The accounting core for all GIFMIS sub-ledgers.</p>
+<a class="btn gold" href="{% url 'ledger:journal_create' %}">New Journal</a>
+<a class="btn" href="{% url 'ledger:general_ledger' %}">General Ledger</a>
+<a class="btn" href="{% url 'ledger:trial_balance' %}">Trial Balance</a><a class="btn" href="{% url 'ledger:dimensional_report' %}">Dimensional Analysis</a>
+<a class="btn gray" href="{% url 'ledger:period_list' %}">Accounting Periods</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{journal_count}}</div><div class="metric-label">Journals</div></div>
+<div class="card"><div class="metric">{{posted_count}}</div><div class="metric-label">Posted</div></div>
+<div class="card"><div class="metric">{{draft_count}}</div><div class="metric-label">Draft</div></div>
+<div class="card"><div class="metric">D{{debits}}</div><div class="metric-label">Posted Debits</div></div>
+<div class="card"><div class="metric">D{{credits}}</div><div class="metric-label">Posted Credits</div></div>
+</div>
+<div class="card"><h2>Recent Journals</h2><table><tr><th>Reference</th><th>Date</th><th>BE</th><th>Description</th><th>Source</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'ledger:journal_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.date}}</td><td>BE {{x.organization.be_code}}</td><td>{{x.description}}</td><td>{{x.source_module}} / {{x.source_reference}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="6">No journals.</td></tr>{% endfor %}
+</table></div>{% endblock %}

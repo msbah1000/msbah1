@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Imprests, Advances, Petty Cash & Staff Claims</h1>
+<a class="btn gold" href="{% url 'advances:advance_create' %}">New Advance</a>
+<a class="btn" href="{% url 'advances:advance_list' %}">Advance Register</a>
+<a class="btn" href="{% url 'advances:petty_fund_list' %}">Petty Cash</a>
+<a class="btn gray" href="{% url 'advances:claim_list' %}">Staff Claims</a></div>
+<div class="grid">
+<div class="card"><div class="metric">{{advance_count}}</div>Advances</div>
+<div class="card"><div class="metric">D{{outstanding}}</div>Outstanding Advances</div>
+<div class="card"><div class="metric">{{overdue}}</div>Overdue</div>
+<div class="card"><div class="metric">{{petty_funds}}</div>Petty Cash Funds</div>
+<div class="card"><div class="metric">{{claims}}</div>Staff Claims</div>
+</div>
+<div class="card"><h2>Recent Advances</h2><table><tr><th>Reference</th><th>Employee</th><th>Organization</th><th>Amount</th><th>Outstanding</th><th>Due</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'advances:advance_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.employee_name}}</td><td>{{x.organization}}</td><td>{{x.amount_requested}}</td><td>{{x.outstanding_balance}}</td><td>{{x.retirement_due_date|default:"-"}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No advances.</td></tr>{% endfor %}
+</table></div>{% endblock %}

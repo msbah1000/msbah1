@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIFMIS — Module Manual: Revenue &amp; Treasury</title>
+<style>
+  :root {
+    --navy:#062651; --blue:#165DFF; --gold:#f2c400; --green:#0aa34f;
+    --red:#d9252d; --muted:#64748b; --bg:#f6f9fd; --card:#ffffff;
+    --line:#dce5f0; --ink:#102a5a;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:"Segoe UI",Arial,sans-serif; line-height:1.6; color:#334155; margin:0; padding:0; background:var(--bg); }
+  .manual-container { max-width:1200px; margin:0 auto; padding:24px; }
+  .manual-header { background:linear-gradient(135deg,#062651 0%,#0b4180 100%); color:#fff; padding:40px; border-radius:16px; margin-bottom:30px; box-shadow:0 8px 32px rgba(6,38,81,0.3); }
+  .manual-header h1 { margin:0 0 12px; font-size:28px; }
+  .manual-header .subtitle { font-size:16px; opacity:0.9; }
+  .manual-header .meta { margin-top:16px; font-size:13px; opacity:0.85; display:flex; gap:24px; flex-wrap:wrap; }
+  .toc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:30px; box-shadow:0 4px 12px rgba(10,44,92,0.06); }
+  .toc h2 { margin-top:0; color:var(--navy); font-size:20px; border-bottom:2px solid var(--gold); padding-bottom:8px; }
+  .toc ul { list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .toc li { margin:0; }
+  .toc a { color:#165DFF; text-decoration:none; padding:8px 12px; border-radius:6px; display:block; background:#f8fafc; border:1px solid #e2e8f0; }
+  .toc a:hover { background:#eef4ff; border-color:#165DFF; }
+  .module { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:30px; overflow:hidden; box-shadow:0 4px 12px rgba(10,44,92,0.06); }
+  .module-header { background:var(--navy); color:#fff; padding:16px 24px; }
+  .module-header h2 { margin:0; font-size:20px; }
+  .module-body { padding:24px; }
+  .module-body h3 { color:var(--navy); font-size:16px; margin-top:20px; margin-bottom:8px; }
+  .module-body p { margin:8px 0; }
+  .field-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+  .field-table th { background:#f6f9fd; color:#334d70; text-align:left; padding:8px 10px; border:1px solid var(--line); font-size:12px; }
+  .field-table td { padding:8px 10px; border:1px solid var(--line); }
+  .field-table tr:nth-child(even) { background:#f8fafc; }
+  .proc-step { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:8px 0; }
+  .proc-step b { color:var(--navy); }
+  .screenshot { border:1px solid var(--line); border-radius:8px; background:#f1f5f9; padding:16px; margin:12px 0; text-align:center; color:var(--muted); font-style:italic; font-size:13px; }
+  .screenshot b { color:var(--ink); font-style:normal; }
+  .callout { background:#fffbeb; border-left:4px solid var(--gold); padding:12px 16px; margin:12px 0; border-radius:0 8px 8px 0; }
+  .callout.warning { background:#fef3e2; border-left-color:#f67800; }
+  .callout.info { background:#eef4ff; border-left-color:#165DFF; }
+  .callout b { display:block; margin-bottom:4px; }
+  .nav-flow { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:13px; }
+  .nav-flow .step { background:#165DFF; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; }
+  .nav-flow .arrow { color:var(--muted); }
+  .console { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8px; font-family:"Courier New",monospace; font-size:12px; margin:12px 0; overflow-x:auto; }
+  .console .prompt { color:#58a6ff; }
+  .console .output { color:#7ee787; margin-left:20px; }
+  .footer { margin-top:40px; padding:24px; background:var(--navy); color:#fff; border-radius:12px; text-align:center; font-size:13px; }
+  h1,h2,h3 { color:var(--ink); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:bold; margin-right:6px; }
+  .badge.mod { background:#165DFF; color:#fff; }
+  .badge.rev { background:#0aa34f; color:#fff; }
+  .badge.treasury { background:#f67800; color:#fff; }
+  .badge.ledger { background:#8d22b3; color:#fff; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:768px) { .two-col { grid-template-columns:1fr; } .manual-container { padding:12px; } }
+  @media print { body { background:#fff; } .module { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="manual-container">
+
+  <div class="manual-header">
+    <h1>GIFMIS — Module Manual: Revenue &amp; Treasury</h1>
+    <div class="subtitle">Accounts Receivable &bull; Revenue Management &bull; Revenue Administration (Tax) &bull; Treasury &amp; Bank Management &bull; General Ledger &bull; Reporting &amp; Consolidation</div>
+    <div class="meta">
+      <span><b>Group:</b> 2 of 5 — Revenue &amp; Treasury</span>
+      <span><b>Version:</b> 2.0.0</span>
+      <span><b>Fiscal Year:</b> 2027</span>
+      <span><b>Base Currency:</b> Dalasi (GMD)</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h2>Modules in This Group</h2>
+    <ul>
+      <li><a href="#receivables">Accounts Receivable</a></li>
+      <li><a href="#revenue">Revenue Management</a></li>
+      <li><a href="#revenue-admin">Revenue Administration (Tax)</a></li>
+      <li><a href="#treasury">Treasury &amp; Bank Management</a></li>
+      <li><a href="#ledger">General Ledger</a></li>
+      <li><a href="#reporting">Reporting &amp; Consolidation</a></li>
+    </ul>
+  </div>
+
+  <!-- ACCOUNTS RECEIVABLE -->
+  <div class="module" id="receivables">
+    <div class="module-header"><h2>Accounts Receivable <span class="badge mod">REC</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage customer invoices, receipts, allocations, credit notes, and bad debt write-offs for amounts owed to the government.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Customer</td><td>Customer or debtor record with contact and billing details</td></tr>
+        <tr><td>Receivable Invoice</td><td>Invoice issued to a customer for goods/services</td></tr>
+        <tr><td>Receivable Receipt</td><td>Payment received from a customer</td></tr>
+        <tr><td>Receipt Allocation</td><td>Allocation of a receipt to specific invoices</td></tr>
+        <tr><td>AR Credit Note</td><td>Credit issued to reduce a customer's balance</td></tr>
+        <tr><td>Bad Debt Write-Off</td><td>Write-off of uncollectible receivables</td></tr>
+      </table>
+      <h3>Receivable Workflow</h3>
+      <div class="nav-flow">
+        <span class="step">Create Customer</span><span class="arrow">▸</span><span class="step">Issue Invoice</span><span class="arrow">▸</span><span class="step">Receive Payment</span><span class="arrow">▸</span><span class="step">Allocate Receipt</span><span class="arrow">▸</span><span class="step">Close Invoice</span>
+      </div>
+      <div class="screenshot"><b>Screenshot:</b> Customer statement showing open invoices, payments received, and outstanding balance.</div>
+    </div>
+  </div>
+
+  <!-- REVENUE MANAGEMENT -->
+  <div class="module" id="revenue">
+    <div class="module-header"><h2>Revenue Management <span class="badge rev">REV</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Assess, collect, deposit, and reconcile government revenue from taxes, duties, fees, and grants.</p>
+      <h3>Revenue Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Revenue Category</span><span class="arrow">▸</span><span class="step">Revenue Source</span><span class="arrow">▸</span><span class="step">Payer</span><span class="arrow">▸</span><span class="step">Assessment</span><span class="arrow">▸</span><span class="step">Collection</span><span class="arrow">▸</span><span class="step">Deposit</span>
+      </div>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Revenue Category</td><td>High-level revenue classification (e.g., Tax Revenue, Non-Tax Revenue)</td></tr>
+        <tr><td>Revenue Source</td><td>Specific source within a category (e.g., Income Tax, Customs Duties)</td></tr>
+        <tr><td>Payer</td><td>Person or entity making the payment</td></tr>
+        <tr><td>Revenue Assessment</td><td>Formal assessment of amount due from a payer</td></tr>
+        <tr><td>Revenue Collection</td><td>Actual collection of assessed revenue</td></tr>
+        <tr><td>Revenue Receipt</td><td>Official receipt issued to the payer</td></tr>
+        <tr><td>Revenue Deposit</td><td>Deposit of collections into the TSA</td></tr>
+      </table>
+      <div class="callout info"><b>Revenue Categories (FY 2027):</b> 17 categories defined across all MDAs. 120 revenue sources configured. 7 payer types established.</div>
+      <div class="screenshot"><b>Screenshot:</b> Revenue collection form with payer, source, amount, bank details, and collection point.</div>
+    </div>
+  </div>
+
+  <!-- REVENUE ADMINISTRATION -->
+  <div class="module" id="revenue-admin">
+    <div class="module-header"><h2>Revenue Administration (Tax) <span class="badge rev">TAX</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Administer taxpayer registration, tax declarations, assessments, payments, refunds, exemptions, and customs entries.</p>
+      <h3>Key Entities</h3>
+      <table class="field-table">
+        <tr><th>Entity</th><th>Purpose</th></tr>
+        <tr><td>Taxpayer</td><td>Registered taxpayer with TIN, registration date, and status</td></tr>
+        <tr><td>Tax Declaration</td><td>Taxpayer's self-declared tax liability</td></tr>
+        <tr><td>Tax Assessment</td><td>Official assessment of tax due</td></tr>
+        <tr><td>Revenue Payment</td><td>Tax payment recorded against an assessment</td></tr>
+        <tr><td>Customs Entry</td><td>Customs declaration for imported goods</td></tr>
+        <tr><td>Non-Tax Revenue Bill</td><td>Bill for non-tax revenue (fees, fines, etc.)</td></tr>
+        <tr><td>Revenue Exemption</td><td>Tax exemption granted to a taxpayer</td></tr>
+      </table>
+      <div class="screenshot"><b>Screenshot:</b> Taxpayer list with TIN, registration date, status, and outstanding assessment amounts.</div>
+    </div>
+  </div>
+
+  <!-- TREASURY -->
+  <div class="module" id="treasury">
+    <div class="module-header"><h2>Treasury &amp; Bank Management <span class="badge treasury">TSA</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Manage government bank accounts (TSA), payment batches, bank reconciliation, cash forecasts, and treasury transfers.</p>
+      <h3>Treasury Accounts</h3>
+      <table class="field-table">
+        <tr><th>Account Code</th><th>Account Name</th><th>Type</th><th>Balance</th></tr>
+        <tr><td>TSA-001</td><td>Treasury Single Account — Government of The Gambia</td><td>Main TSA</td><td>D1,003,000,000.00</td></tr>
+      </table>
+      <h3>Payment Batch Flow</h3>
+      <div class="nav-flow">
+        <span class="step">Create Batch</span><span class="arrow">▸</span><span class="step">Add Payment Vouchers</span><span class="arrow">▸</span><span class="step">Validate</span><span class="arrow">▸</span><span class="step">Submit</span><span class="arrow">▸</span><span class="step">Approve</span><span class="arrow">▸</span><span class="step">Release to Bank</span>
+      </div>
+      <h3>Batch Statuses</h3>
+      <ul><li>Draft</li><li>Submitted</li><li>Approved</li><li>Released</li><li>Reconciled</li></ul>
+      <div class="screenshot"><b>Screenshot:</b> Payment batch list showing status, total amount, voucher count, and bank release status.</div>
+    </div>
+  </div>
+
+  <!-- GENERAL LEDGER -->
+  <div class="module" id="ledger">
+    <div class="module-header"><h2>General Ledger <span class="badge ledger">GL</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Record all accounting transactions as journal entries. Maintain the trial balance, general ledger, and dimensional reporting.</p>
+      <h3>Key Reports</h3>
+      <table class="field-table">
+        <tr><th>Report</th><th>Description</th></tr>
+        <tr><td>Trial Balance</td><td>Debits and credits by account</td></tr>
+        <tr><td>General Ledger</td><td>All journal lines by account with running balance</td></tr>
+        <tr><td>Dimensional Ledger</td><td>Balances by fund, programme, function, etc.</td></tr>
+        <tr><td>Posting Configuration</td><td>Default accounts per module for automated posting</td></tr>
+      </table>
+      <h3>Posting Configuration Fields</h3>
+      <table class="field-table">
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td><code>accounts_payable_account</code></td><td>Default AP liability account</td></tr>
+        <tr><td><code>accounts_receivable_account</code></td><td>Default AR asset account</td></tr>
+        <tr><td><code>input_tax_account</code></td><td>Input VAT account</td></tr>
+        <tr><td><code>output_tax_account</code></td><td>Output VAT account</td></tr>
+        <tr><td><code>withholding_tax_account</code></td><td>Withholding tax account</td></tr>
+        <tr><td><code>retention_payable_account</code></td><td>Retention payable account</td></tr>
+        <tr><td><code>default_bank_account</code></td><td>Default bank account</td></tr>
+        <tr><td><code>default_expense_account</code></td><td>Default expense account</td></tr>
+        <tr><td><code>default_liability_account</code></td><td>Default liability account</td></tr>
+      </table>
+      <div class="callout info"><b>Print:</b> All ledger reports have a Print button for clean PDF output.</div>
+      <div class="screenshot"><b>Screenshot:</b> Trial Balance report with account codes, names, types, debits, credits, and balances.</div>
+    </div>
+  </div>
+
+  <!-- REPORTING -->
+  <div class="module" id="reporting">
+    <div class="module-header"><h2>Reporting &amp; Consolidation <span class="badge mod">RPT</span></h2></div>
+    <div class="module-body">
+      <h3>Purpose</h3>
+      <p>Generate financial statements, budget execution reports, and consolidated government accounts across all MDAs.</p>
+      <h3>Available Reports</h3>
+      <table class="field-table">
+        <tr><th>Report</th><th>Description</th><th>Print</th></tr>
+        <tr><td>Trial Balance</td><td>Account-level debits/credits</td><td>Yes</td></tr>
+        <tr><td>Statement of Financial Performance</td><td>Revenue, expense, surplus/deficit</td><td>Yes</td></tr>
+        <tr><td>Statement of Financial Position</td><td>Assets, liabilities, equity</td><td>Yes</td></tr>
+        <tr><td>Budget Execution</td><td>Approved vs actual spending</td><td>Yes</td></tr>
+        <tr><td>Budget vs Actual</td><td>Variance and execution %</td><td>Yes</td></tr>
+        <tr><td>Treasury Cash Position</td><td>Bank account balances</td><td>Yes</td></tr>
+        <tr><td>Revenue Summary</td><td>Assessed vs collected</td><td>Yes</td></tr>
+        <tr><td>Dimensional Ledger</td><td>By fund/programme/function/etc.</td><td>Yes</td></tr>
+        <tr><td>Consolidated Statements</td><td>Government-wide consolidation</td><td>Yes</td></tr>
+      </table>
+      <h3>Consolidation Process</h3>
+      <ol>
+        <li>Detect inter-entity transactions between MDAs.</li>
+        <li>Auto-match reciprocal transactions.</li>
+        <li>Create elimination adjustments.</li>
+        <li>Prepare, review, and approve consolidation.</li>
+        <li>Generate consolidated financial statements.</li>
+      </ol>
+      <div class="screenshot"><b>Screenshot:</b> Reporting dashboard showing executive snapshot with all KPIs and report grid.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><b>GIFMIS 2.0.0 — Module Manual: Revenue &amp; Treasury</b><br>
+    Republic of The Gambia | Ministry of Finance and Economic Affairs<br>
+    See <i>GIFMIS_Consolidated_User_Manual.html</i> for the complete system overview.</p>
+  </div>
+
+</div>
+</body>
+</html>

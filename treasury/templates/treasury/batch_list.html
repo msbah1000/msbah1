@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Treasury Payment Batches</h1><a class="btn gold" href="{% url 'treasury:batch_create' %}">New Batch</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Bank Account</th><th>Date</th><th>Total</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'treasury:batch_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.bank_account}}</td><td>{{x.batch_date}}</td><td>{{x.total_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="5">No payment batches.</td></tr>{% endfor %}
+</table></div>{% endblock %}

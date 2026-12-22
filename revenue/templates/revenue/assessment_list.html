@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Revenue Assessments</h1><a class="btn gold" href="{% url 'revenue:assessment_create' %}">New Assessment</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Payer</th><th>Revenue Source</th><th>Amount Due</th><th>Paid</th><th>Outstanding</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'revenue:assessment_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.payer}}</td><td>{{x.revenue_source}}</td><td>{{x.amount_due}}</td><td>{{x.amount_paid}}</td><td>{{x.outstanding_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No assessments.</td></tr>{% endfor %}
+</table></div>{% endblock %}

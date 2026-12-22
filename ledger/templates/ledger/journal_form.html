@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h1>Manual Journal Entry</h1><form method="post">{% csrf_token %}{{form.as_p}}<h2>Journal Lines</h2>{{formset.management_form}}{% for f in formset %}<div style="border-top:1px solid #ddd;padding:10px 0">{{f.as_p}}</div>{% endfor %}<button class="btn gold">Save Draft</button></form></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="card hero"><div><h1>Cash Forecasting & Treasury Planning</h1><p class="subtle">Quarterly cash plans, warrants, monthly releases and TSA liquidity decisions.</p></div>
+<div><a class="btn gold" href="{% url 'cash_planning:cash_plan_create' %}">New Cash Plan</a><a class="btn" href="{% url 'cash_planning:forecast_create' %}">New Forecast</a></div></div>
+<div class="grid">
+<div class="card"><div class="metric">{{plans}}</div><div class="metric-label">Cash Plans</div></div>
+<div class="card"><div class="metric">{{approved_plans}}</div><div class="metric-label">Approved Plans</div></div>
+<div class="card"><div class="metric">{{warrants}}</div><div class="metric-label">Cash Warrants</div></div>
+<div class="card"><div class="metric">D{{released}}</div><div class="metric-label">Cash Released</div></div>
+<div class="card"><div class="metric">D{{forecast_gap}}</div><div class="metric-label">Projected Liquidity Gap</div></div>
+</div>
+<div class="card"><h2>Recent Warrants</h2><table><tr><th>Reference</th><th>Organization</th><th>Quarter</th><th>Requested</th><th>Approved</th><th>Released</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'cash_planning:warrant_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.organization}}</td><td>Q{{x.quarter}}</td><td>{{x.amount_requested}}</td><td>{{x.amount_approved}}</td><td>{{x.amount_released}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No warrants.</td></tr>{% endfor %}</table></div>
+{% endblock %}

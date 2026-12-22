@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>New Revenue Deposit</h1><form method="post">{% csrf_token %}{{form.as_p}}<h3>Collections</h3>{{formset.management_form}}
+<table><tr><th>Collection</th><th>Amount</th><th>Delete</th></tr>{% for f in formset %}<tr><td>{{f.collection}}{{f.id}}</td><td>{{f.amount}}</td><td>{{f.DELETE}}</td></tr>{% endfor %}</table><br><button class="btn">Save Draft Deposit</button></form></div>{% endblock %}

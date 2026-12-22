@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Supplier Invoices</h1><a class="btn gold" href="{% url 'payables:invoice_create' %}">New Invoice</a></div>
+<div class="card"><table><tr><th>Reference</th><th>Supplier</th><th>Supplier Invoice</th><th>PO</th><th>Gross</th><th>Net</th><th>Status</th></tr>
+{% for x in items %}<tr><td><a href="{% url 'payables:invoice_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.supplier}}</td><td>{{x.supplier_invoice_number}}</td><td>{{x.purchase_order}}</td><td>{{x.gross_amount}}</td><td>{{x.net_amount}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="7">No invoices.</td></tr>{% endfor %}
+</table></div>{% endblock %}

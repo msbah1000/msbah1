@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="card hero"><div><h1>Budget Preparation & MTEF</h1><p class="subtle">Budget call, ceilings, submissions, negotiations, Cabinet review and parliamentary appropriation.</p></div>
+<div><a class="btn gold" href="{% url 'budget_preparation:submission_create' %}">New Submission</a><a class="btn" href="{% url 'budget_preparation:cycle_list' %}">Budget Cycles</a></div></div>
+<div class="grid">
+<div class="card"><div class="metric">{{cycles}}</div><div class="metric-label">Budget Cycles</div></div>
+<div class="card"><div class="metric">{{submissions}}</div><div class="metric-label">Submissions</div></div>
+<div class="card"><div class="metric">{{submitted}}</div><div class="metric-label">Awaiting Review</div></div>
+<div class="card"><div class="metric">{{supplementary}}</div><div class="metric-label">Supplementary Requests</div></div>
+<div class="card"><div class="metric">{{virements}}</div><div class="metric-label">Virements</div></div>
+</div>
+<div class="card"><h2>Budget Preparation Actions</h2>
+<a class="btn" href="{% url 'budget_preparation:circular_create' %}">Issue Budget Call</a>
+<a class="btn" href="{% url 'budget_preparation:ceiling_create' %}">Set MTEF Ceiling</a>
+<a class="btn" href="{% url 'budget_preparation:negotiation_create' %}">Record Negotiation</a>
+<a class="btn" href="{% url 'budget_preparation:cabinet_create' %}">Cabinet Ceiling</a>
+<a class="btn" href="{% url 'budget_preparation:appropriation_create' %}">Appropriation Act</a>
+<a class="btn gray" href="{% url 'budget_preparation:estimate_book_create' %}">Approved Estimate Book</a>
+</div>
+<div class="card"><h2>Recent Submissions</h2><table><tr><th>Reference</th><th>Organization</th><th>Ceiling</th><th>Request</th><th>Variance</th><th>Status</th></tr>
+{% for x in recent %}<tr><td><a href="{% url 'budget_preparation:submission_detail' x.pk %}">{{x.reference}}</a></td><td>{{x.organization}}</td><td>{{x.ceiling}}</td><td>{{x.total_request}}</td><td>{{x.variance_to_ceiling}}</td><td>{{x.get_status_display}}</td></tr>{% empty %}<tr><td colspan="6">No submissions.</td></tr>{% endfor %}</table></div>{% endblock %}

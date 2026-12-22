@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Budget Cycles</h1>
+  <a class="btn gold" href="{% url 'budget_preparation:cycle_create' %}">New</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Fiscal Year</th><th>Title</th><th>MTEF Years</th><th>Deadline</th><th>Status</th></tr></thead>
+<tbody>
+{% for x in items %}
+<tr>
+<td>{{ x.fiscal_year }}</td>
+<td>{{ x.title }}</td>
+<td>{{ x.mtef_years }}</td>
+<td>{{ x.submission_deadline|default:"-" }}</td>
+<td>{{ x.get_status_display }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No records.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
